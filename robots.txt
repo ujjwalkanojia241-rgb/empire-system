@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ujjwalkanojia241-rgb.github.io/empire-system/sitemap.xml
