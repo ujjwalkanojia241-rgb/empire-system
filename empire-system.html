@@ -685,7 +685,7 @@ footer p,footer a{color:var(--muted);font-size:.93rem}
 .clause b{color:var(--ink)}
 .terms-foot{padding:20px 30px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid var(--line2);display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#050c07}
 .terms-foot .shortcut{color:var(--dim);font-size:.85rem;font-family:"JetBrains Mono",monospace;margin-right:auto}
-#toast{position:fixed;top:84px;left:50%;transform:translate(-50%,-24px);z-index:500;background:var(--green);color:#02130a;font-weight:800;padding:14px 26px;border-radius:99px;opacity:0;pointer-events:none;transition:all .45s cubic-bezier(.16,1,.3,1);box-shadow:0 16px 44px rgba(43,255,136,.4);max-width:92vw;text-align:center;font-size:.94rem}
+#toast{position:fixed;top:84px;left:50%;transform:translate(-50%,-24px);z-index:500;background:var(--green);color:#02130a;font-weight:800;padding:14px 26px;border-radius:20px;opacity:0;pointer-events:none;transition:all .45s cubic-bezier(.16,1,.3,1);box-shadow:0 16px 44px rgba(43,255,136,.4);max-width:min(92vw,520px);line-height:1.45;text-align:center;font-size:.94rem}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -732,7 +732,7 @@ footer p,footer a{color:var(--muted);font-size:.93rem}
 @media(max-width:1080px){.deliver-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.deliver-grid{grid-template-columns:1fr}}
 .dcard{background:var(--panel);border:1px solid var(--line2);border-radius:17px;padding:22px 19px}
-.dcard.hot{border-color:var(--green)}
+.dcard.hot{border-color:var(--gold);box-shadow:0 0 34px rgba(255,201,77,.14)}
 .dcard .dp{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .dcard .da{font-size:1.75rem;font-weight:900;margin:8px 0 16px}
 .dcard ul{list-style:none;display:grid;gap:10px;color:var(--muted);font-size:.9rem}
@@ -1125,6 +1125,71 @@ h2.in .w{opacity:1;transform:none}
 .dash-foot b{color:var(--orange2)}
 @media(prefers-reduced-motion:reduce){.dash-sheet,.dash-tile{animation:none}.dash-close,.dash-btn,.dash-tile{transition:none}}
 
+
+/* ===== advanced: hero single CTA, before/after, counters, compare, sticky ===== */
+.hero-plans-link{display:inline-flex;align-items:center;padding:12px 8px;color:var(--muted);font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.hero-plans-link:hover{color:var(--gold)}
+.hero-micro{margin-top:14px;font-weight:800;color:var(--green);font-size:.98rem}
+.hero-tool-tag{order:-2;width:min(880px,100%);margin:0 auto -28px;text-align:center;font-family:"JetBrains Mono","Noto Sans Devanagari",monospace;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.capture-bar{display:flex;gap:9px;padding:12px 14px 4px;background:#040a06;flex-wrap:wrap}
+.capture-bar input{flex:1;min-width:180px;background:var(--panel2);border:1px solid var(--line2);border-radius:99px;color:var(--ink);padding:12px 17px;font-family:inherit;font-size:.93rem;outline:none}
+.capture-bar input:focus{border-color:var(--gold)}
+.capture-bar button{flex:none;padding:12px 20px}
+.capture-note{padding:8px 18px 0;color:var(--dim);font-size:.79rem;background:#040a06}
+.counter-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2);border-radius:var(--radius);overflow:hidden;margin-bottom:52px}
+.counter-strip>div{background:var(--panel);padding:20px 16px;text-align:center}
+.counter-strip .cn{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;color:var(--green);line-height:1}
+.counter-strip>div:nth-child(even) .cn{color:var(--gold)}
+.counter-strip .cl{color:var(--muted);font-size:.86rem;margin-top:6px;font-weight:700}
+@media(max-width:640px){.counter-strip{grid-template-columns:1fr 1fr}}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:48px}
+@media(max-width:760px){.ba-grid{grid-template-columns:1fr}}
+.ba-card{border-radius:22px;padding:32px 28px;border:1px solid var(--line2);background:var(--panel)}
+.ba-card.no{border-color:rgba(255,93,93,.4)}
+.ba-card.yes{border-color:var(--green);background:linear-gradient(160deg,#0c2413,#07130b 65%);box-shadow:0 0 50px rgba(43,255,136,.12)}
+.ba-card h3{font-size:1.35rem;font-weight:900;text-transform:uppercase;margin-bottom:20px}
+.ba-card.no h3{color:var(--red)} .ba-card.yes h3{color:var(--green)}
+.ba-card ul{list-style:none;display:grid;gap:14px;color:var(--muted);font-size:1rem}
+.ba-card li{display:flex;gap:12px}.ba-card li b{color:var(--ink)}
+.ba-card .bx{flex:none;font-family:"JetBrains Mono",monospace;font-weight:700}
+.ba-card.no .bx{color:var(--red)} .ba-card.yes .bx{color:var(--green)}
+.plan .goal-line{color:var(--muted);font-size:.9rem;line-height:1.55;margin-top:10px}
+.plan .goal-line b{color:var(--ink)}
+.plan .perday{font-family:"JetBrains Mono","Noto Sans Devanagari",monospace;color:var(--gold);font-weight:700;font-size:.86rem;margin-top:6px}
+.plan .entry-tag{display:inline-block;margin-top:10px;font-family:"JetBrains Mono","Noto Sans Devanagari",monospace;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);border:1px solid var(--line);border-radius:99px;padding:5px 11px}
+.plan.hot{border-color:var(--gold);background:linear-gradient(170deg,#241c07,#0d1208 65%);box-shadow:0 0 60px rgba(255,201,77,.2)}
+.plan.hot .pname{color:var(--gold)}
+@media(min-width:1081px){.plan.hot{transform:translateY(-12px)}.plan.hot:hover{transform:translateY(-16px)}}
+.compare-wrap{margin-top:56px;background:var(--panel);border:1px solid var(--line2);border-radius:22px;padding:34px 30px}
+@media(max-width:640px){.compare-wrap{padding:26px 16px}}
+.compare-wrap h3{font-size:clamp(1.4rem,3.4vw,2.1rem);font-weight:900;text-transform:uppercase;line-height:1.1}
+.compare-wrap h3 .g{color:var(--green)} .compare-wrap h3 .gold{color:var(--gold)}
+.compare-wrap .cline{color:var(--muted);margin-top:10px;font-size:1rem}
+.compare-wrap .cline b{color:var(--ink)}
+.fv-table{width:100%;border-collapse:collapse;margin-top:24px;font-size:.93rem}
+.fv-table th,.fv-table td{padding:12px 10px;border-bottom:1px dashed var(--line2);text-align:left;vertical-align:top}
+.fv-table th{font-size:.98rem}.fv-table th:nth-child(2){color:var(--muted)}.fv-table th:nth-child(3){color:var(--gold)}
+.fv-table td{color:var(--muted)} .fv-table td:first-child{color:var(--ink);font-weight:700;width:34%}
+.fv-table td .dash{color:var(--dim)}
+@media(max-width:560px){.fv-table{font-size:.84rem}.fv-table th,.fv-table td{padding:10px 6px}}
+.tool-out.show::after{content:attr(data-wm);display:block;margin-top:14px;padding-top:11px;border-top:1px dashed var(--line2);font-family:"JetBrains Mono","Noto Sans Devanagari",monospace;font-size:.72rem;letter-spacing:.08em;color:var(--dim)}
+.pay-trustline{margin-top:14px;background:rgba(43,255,136,.07);border:1px solid var(--line);border-radius:13px;padding:14px 16px;color:var(--muted);font-size:.9rem;line-height:1.65;text-align:center}
+.pay-trustline b{color:var(--ink)}
+.support-strip{max-width:820px;margin:36px auto 0;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px 24px}
+.support-strip p{color:var(--muted);margin-bottom:16px}.support-strip p b{color:var(--ink)}
+#stickyCta{display:none}
+@media(max-width:760px){
+  #stickyCta{position:fixed;left:10px;right:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:170;display:flex;align-items:center;gap:12px;background:rgba(6,14,9,.97);border:1px solid var(--green);border-radius:18px;padding:11px 12px 11px 17px;box-shadow:0 18px 44px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+  #stickyCta.show{transform:none}
+  #stickyCta .st-tx{min-width:0;flex:1}
+  #stickyCta .st-tx b{display:block;font-size:.96rem;line-height:1.25}
+  #stickyCta .st-tx small{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}
+  #stickyCta .btn{flex:none;padding:13px 20px}
+  body.sticky-on #aiFab{bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.sticky-on{padding-bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media(prefers-reduced-motion:reduce){#stickyCta{transition:none}}
+
 /* ===== smooth on phones: same look, no lag ===== */
 @media(max-width:760px){
   *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
@@ -1185,12 +1250,14 @@ h2.in .w{opacity:1;transform:none}
         </h1>
         <p class="hero-sub" data-t="heroSub">Start at <b>₹0</b>: make your <b>website</b>, create <b>images</b> and <b>videos / reels</b>, and automate your daily work with our tools and templates — in standard quality, free. Want it sharper? The <b>₹49 pack</b> unlocks <b>higher-resolution</b> images and videos, plus AI automation that does the work for you. You only upload.</p>
         <div class="hero-ctas">
-          <a class="btn btn-green" href="#nexusChat" id="heroChatCta" data-t="heroCta1">Chat With NEXUS AI — Free →</a>
-          <a class="btn btn-gold" href="#plans" data-t="heroCta2">₹49 Higher-Resolution Pack</a>
+          <a class="btn btn-green" href="#nexusChat" id="heroChatCta" data-t="heroCta1">Build It Free →</a>
+          <a class="hero-plans-link" href="#plans" data-t="heroCta2">See Plans</a>
         </div>
+        <p class="hero-micro" id="heroMicro">No signup needed · Works on your phone · Ready in 2 minutes</p>
         <p class="hero-note" data-t="heroNote">// free = standard quality · ₹49 = higher resolution + AI automation · no income guarantee</p>
         <p class="reverse-line" data-t="reverseLine"><b>How our agency AI is built:</b> we reverse-studied how leading AI models break a job down — prompt → steps → output — and programmed that method into <span class="gold">NEXUS, our own agency AI</span>. No copied model. Our system, built for your website, image, video and automation work. Try its mini chat right here →</p>
       </div>
+      <p class="hero-tool-tag" id="heroToolTag">★ Hero Free Tool — Free Website Maker · Start Here</p>
       <div class="chat-card" id="nexusChat">
         <div class="chat-head">
           <div class="ct"><span class="mark">N</span><span data-t="chatTitle">NEXUS AI</span><small><span class="dot"></span><span data-t="chatLive">Mini Chat · Instant</span></small></div>
@@ -1203,6 +1270,11 @@ h2.in .w{opacity:1;transform:none}
           <input id="chatInput" type="text" autocomplete="off" placeholder="e.g. Make a website for my clothing brand">
           <button type="submit" class="btn btn-green" data-t="chatSend">Send</button>
         </form>
+        <form class="capture-bar" id="captureForm">
+          <input id="captureInput" type="text" autocomplete="off" placeholder="WhatsApp number or email (optional)">
+          <button type="submit" class="btn btn-gold" id="captureBtn">Send Me Updates</button>
+        </form>
+        <p class="capture-note" id="captureNote">Optional — your free file downloads without this. Leave your WhatsApp/email and we will send launch updates on Instagram DM.</p>
         <p class="chat-note" data-t="chatNote">Replies come from our programmed NEXUS mini engine on this page; the full AI connection switches on with server hosting at launch. Free creations are standard quality — higher resolution unlocks in the ₹49 pack.</p>
       </div>
     </div>
@@ -1229,6 +1301,18 @@ h2.in .w{opacity:1;transform:none}
 </header>
 
 <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+<!-- BEFORE / AFTER + REAL COUNTERS -->
+<section id="beforeafter">
+  <div class="wrap">
+    <div class="counter-strip" id="counterStrip" aria-label="Empire System — real numbers"></div>
+    <div class="reveal">
+      <p class="eyebrow" id="baEyebrow">Before / After</p>
+      <h2 id="baH2">Without A System,<br><span class="gold">Or With Empire?</span></h2>
+    </div>
+    <div class="ba-grid" id="baGrid"></div>
+  </div>
+</section>
+
 
 <!-- DEMO -->
 <section id="demo">
@@ -1333,6 +1417,7 @@ h2.in .w{opacity:1;transform:none}
     <div class="plans" id="planGrid"></div>
     <div id="planSummary" aria-live="polite"></div>
     <div id="deliverWrap"></div>
+    <div class="compare-wrap reveal" id="compareWrap"></div>
     <p class="plans-note reveal" data-t="plansNote">All paid plans are <b>monthly</b>, cancel anytime. <b>No plan guarantees income</b> — AI makes the work faster; effort and decisions remain yours.</p>
   </div>
 </section>
@@ -1636,6 +1721,11 @@ h2.in .w{opacity:1;transform:none}
       <details><summary data-t="faq9q">Why is there no success percentage or income claim?</summary><p data-t="faq9a">Because we do not have the data to prove one yet. Check the free samples, exact deliverables and honest status board instead.</p></details>
       <details><summary data-t="faq10q">How will login work? Do I need a password?</summary><p data-t="faq10a">Three ways: mobile number with OTP, Continue with Google, or Continue with Apple — no password to remember. Never share your OTP with anyone; our team will never ask for it. Login activates with server hosting; the sheet is ready, but no account is created and no OTP is sent yet.</p></details>
       <span id="faqExtra" style="display:contents"></span>
+      <span id="faqAdv" style="display:contents"></span>
+    </div>
+    <div class="support-strip reveal">
+      <p id="supportText"><b>Still have a question?</b> Message us on Instagram — a real person replies, not a bot.</p>
+      <a class="btn btn-green" id="supportBtn" href="https://www.instagram.com/nexus.a.anime/" target="_blank" rel="noopener">DM @nexus.a.anime →</a>
     </div>
   </div>
 </section>
@@ -1693,12 +1783,19 @@ h2.in .w{opacity:1;transform:none}
           <button type="button" data-open-terms data-t="privacyBtn">Privacy &amp; Data Policy</button>
           <button type="button" data-open-terms data-t="guidelinesBtn">Company Guidelines (50 Points)</button>
           <button type="button" id="footConsent" data-t="dataSettings">Data Permission Settings</button>
+          <a id="footSupport" href="https://www.instagram.com/nexus.a.anime/" target="_blank" rel="noopener">Support — DM @nexus.a.anime</a>
         </div>
       </div>
     </div>
     <p class="legal-note" data-t="legalNote">Empire System is an education and productivity system. It is not financial advice, an investment tip, or a promise of income. Earning from any plan depends on your skill, effort and the market. Prices (Free / ₹49 / ₹199 / ₹599 / ₹999 per month) are shown clearly upfront; there are no hidden charges. Your data is used only with your permission, to make your experience better — read the details in Terms &amp; Privacy.</p>
   </div>
 </footer>
+
+<!-- MOBILE STICKY CTA -->
+<div id="stickyCta">
+  <div class="st-tx"><b id="stickyTitle">Build it free</b><small id="stickySub">No signup needed · 2 minutes</small></div>
+  <a class="btn btn-green" href="#nexusChat" id="stickyBtn">Free Tool Chalao</a>
+</div>
 
 <!-- CONSENT -->
 <div id="consent" role="dialog" data-t-aria="consentAria" aria-label="Data permission">
@@ -1758,9 +1855,9 @@ T.en={
  s:{
   navTruth:"Truth",navSystem:"System",navRoadmap:"90 Days",exploreNav:"Explore",navDemo:"Demo",navTools:"Free Tools",navPlans:"Plans",navFaq:"FAQ",navLogin:"Login",navCta:"Start Free",
   heroTag:"Free To Start · Website · Images · Videos",exploreTitle:"Explore Empire System",exploreSub:"All sections · 12 free tools · 6 businesses · plans — tap to explore",
-  heroH1:'<span class="line l1"><span>Free <span class="g">Website.</span></span></span><span class="line l2"><span>Free Images &amp; Videos.</span></span><span class="line l3"><span><span class="gold">₹49</span> = Higher Resolution.</span></span>',
-  heroSub:"Start at <b>₹0</b>: make your <b>website</b>, create <b>images</b> and <b>videos / reels</b>, and automate your daily work with our tools and templates — in standard quality, free. Want it sharper? The <b>₹49 pack</b> unlocks <b>higher-resolution</b> images and videos, plus AI automation that does the work for you. You only upload.",
-  heroCta1:"Chat With NEXUS AI — Free →",heroCta2:"₹49 Higher-Resolution Pack", heroNote:"// free downloads in standard quality, right from the mini chat · ₹49 pack via NEXUS Pay checkout — Pay with UPI, owner verifies · no income guarantee",
+  heroH1:'<span class="line l1"><span>Start Your <span class="g">Business.</span></span></span><span class="line l2"><span>No Confusion.</span></span><span class="line l3"><span><span class="gold">No Big Fees.</span></span></span>',
+  heroSub:"<b>12 free tools</b>, a <b>6-business roadmap</b> and the NEXUS AI guider — free <b>website, images and videos</b> in standard quality. Build free first; if you like it, start AI from just <b>₹49</b>.",
+  heroCta1:"Build It Free →",heroCta2:"See Plans", heroNote:"// free downloads in standard quality, right from the mini chat · ₹49 pack via NEXUS Pay checkout — Pay with UPI, owner verifies · no income guarantee",
   reverseLine:"<b>How our agency AI is built:</b> we reverse-studied how leading AI models break a job down — prompt → steps → output — and programmed that method into <span class=\"gold\">NEXUS, our own agency AI</span>. No copied model. Our system, built for your website, image, video and automation work. Try its mini chat right here →",
   chatTitle:"NEXUS AI",chatLive:"Mini Chat · Instant",
   guideSteps:"Goal → Roadmap → Example → Execute",chatSub:"Your AI guider — it asks your goal, gives a roadmap + example, then executes with you. <b>Free road</b> or <span class=\"gold\">₹49 AI road</span>, both clear.",
@@ -2131,18 +2228,18 @@ T.en={
   ["Start your first sample work","Small is fine, but it starts today",25],
   ["Write tomorrow's mission, then sleep","So the morning needs no thinking",25]
  ],
- popular:"Most Popular",perMonth:"/month",
+ popular:"Most Value · ₹33/day",perMonth:"/month",perDay:function(n){return "≈ ₹"+n+" / day"},entryTag:"Entry — Start Here",
  plans:[
-  {name:"Free",amt:"₹0",mode:"✎ MANUAL MODE — Your Hard Work",ai:false,hot:false,cta:"Start Free",features:[
-    "Free website making — pages, products, order button","Free images & videos — standard quality","Automation templates + NEXUS mini chat","90-day roadmap + daily mission list"],off:["Higher resolution is in the ₹49 pack"]},
-  {name:"Starter",amt:"₹49",mode:"✦ AI MODE — AI Does The Work",ai:true,hot:false,cta:"Unlock AI For ₹49",features:[
-    "Everything in Free","Higher-resolution images & videos","AI automation — plan, scripts, daily tasks","AI makes it, you only upload"],off:[]},
-  {name:"Builder",amt:"₹199",mode:"✦ AI MODE — More Power",ai:true,hot:true,cta:"Become A Builder",features:[
-    "Everything in Starter","AI niche + competitor research","AI prepares your offer and pricing","AI DM replies + follow-up plan"],off:[]},
-  {name:"Growth",amt:"₹599",mode:"✦ AI MODE — Full System",ai:true,hot:false,cta:"Choose Growth — ₹599",features:[
+  {name:"Free",goal:"<b>Your goal:</b> learn and build your first thing",amt:"₹0",mode:"✎ MANUAL MODE — Your Hard Work",ai:false,hot:false,cta:"Start Free",features:[
+    "Free website making — pages, products, order button","Free images & videos — standard quality","Automation templates + NEXUS mini chat","90-day roadmap + daily mission list"],off:["Higher resolution is in the ₹49 pack","Free files carry a \u201cMade with NEXUS\u201d mark"]},
+  {name:"First Step",goal:"<b>Your goal:</b> take the first step — AI starts working for you",amt:"₹49",mode:"✦ AI MODE — AI Does The Work",ai:true,hot:false,entry:true,cta:"Unlock AI For ₹49",features:[
+    "Everything in Free","Higher-resolution images & videos","No \u201cMade with NEXUS\u201d mark on your files","AI automation — plan, scripts, daily tasks","AI makes it, you only upload"],off:[]},
+  {name:"Builder",goal:"<b>Your goal:</b> get your first clients with AI research",amt:"₹199",mode:"✦ AI MODE — More Power",ai:true,hot:false,cta:"Become A Builder",features:[
+    "Everything in First Step","AI niche + competitor research","AI prepares your offer and pricing","AI DM replies + follow-up plan"],off:[]},
+  {name:"Run The Business",goal:"<b>Your goal:</b> run the business daily, AI handles the system",amt:"₹599",mode:"✦ AI MODE — Full System",ai:true,hot:false,cta:"Choose Growth — ₹599",features:[
     "Everything in Builder","AI builds your full content calendar","AI weekly progress report","New features first, priority access"],off:[]},
-  {name:"Pro",amt:"₹999",mode:"✦ AI MODE — Highest Counts",ai:true,hot:false,cta:"Choose Pro — ₹999",features:[
-    "Everything in Growth","Highest monthly counts (see below)","AI personal strategy session plan","First-priority support"],off:[]}
+  {name:"Build The Empire",goal:"<b>Your goal:</b> build the full empire — highest counts, first priority",amt:"₹999",mode:"✦ AI MODE — Highest Counts",ai:true,hot:true,cta:"Build The Empire — ₹999",features:[
+    "Everything in Run The Business","Highest monthly counts (see below)","AI personal strategy session plan","First-priority support"],off:[]}
  ],
  terms:[
   ["Data & Privacy — Your Data, Your Choice",[
@@ -2231,7 +2328,7 @@ T.en={
    "WEEK 4: 10 DMs daily. Target: first pilot client.\n\n"+
    "Note: You filled this plan yourself (Free manual mode).\n"+
    "In a paid plan, AI builds this plan, the scripts\n"+
-   "and the research for you, automatically.";
+   "and the research for you, automatically.\n\n— Made with NEXUS · Empire System (free)";
   }
  }
 };
@@ -2245,9 +2342,9 @@ T.hi={
  s:{
   navTruth:"सच",navSystem:"सिस्टम",navRoadmap:"90 दिन",exploreNav:"Explore",navDemo:"Demo",navTools:"Free Tools",navPlans:"प्लान",navFaq:"सवाल",navLogin:"Login",navCta:"Free शुरू करो",
   heroTag:"Free To Start · Website · Images · Videos",exploreTitle:"Empire System Explore करो",exploreSub:"सारे sections · 12 free tools · 6 businesses · plans — tap करके देखो",
-  heroH1:'<span class="line l1"><span>Free <span class="g">वेबसाइट।</span></span></span><span class="line l2"><span>Free इमेज और वीडियो।</span></span><span class="line l3"><span><span class="gold">₹49</span> = Higher Resolution।</span></span>',
-  heroSub:"<b>₹0</b> से शुरू करो: अपनी <b>वेबसाइट</b> बनाओ, <b>इमेज</b> और <b>वीडियो / रील</b> बनाओ, और हमारे tools व templates से रोज़ का काम automate करो — standard quality में, बिल्कुल free। और sharp चाहिए? <b>₹49 pack</b> में <b>higher-resolution</b> इमेज-वीडियो और AI automation अनलॉक होगा, जो काम तुम्हारे लिए करेगा। तुम बस upload करोगे।",
-  heroCta1:"NEXUS AI से Chat करो — Free →",heroCta2:"₹49 Higher-Resolution Pack", heroNote:"// free downloads standard quality में, mini chat से ही · ₹49 pack NEXUS Pay checkout से — UPI पेमेंट, मालिक जाँच करेगा · आय की गारंटी नहीं",
+  heroH1:'<span class="line l1"><span>अपना <span class="g">Business</span> शुरू करो।</span></span><span class="line l2"><span>बिना Confusion।</span></span><span class="line l3"><span><span class="gold">बिना बड़ी Fees।</span></span></span>',
+  heroSub:"<b>12 free tools</b>, <b>6 businesses का roadmap</b> और NEXUS AI guider — free <b>वेबसाइट, इमेज और वीडियो</b> standard quality में। पहले free में बनाओ, पसंद आए तब सिर्फ़ <b>₹49</b> से AI शुरू करो।",
+  heroCta1:"Free में बनाओ →",heroCta2:"Plans देखो", heroNote:"// free downloads standard quality में, mini chat से ही · ₹49 pack NEXUS Pay checkout से — UPI पेमेंट, मालिक जाँच करेगा · आय की गारंटी नहीं",
   reverseLine:"<b>हमारी agency AI कैसे बनी है:</b> हमने reverse-study किया कि बड़े AI models किसी काम को कैसे तोड़ते हैं — prompt → steps → output — और वही तरीका <span class=\"gold\">NEXUS, हमारी अपनी agency AI</span> में program किया। कोई copied model नहीं। हमारा system, तुम्हारी वेबसाइट, इमेज, वीडियो और automation के लिए बना है। इसका mini chat यहीं आज़माओ →",
   chatTitle:"NEXUS AI",chatLive:"Mini Chat · तुरंत",
   guideSteps:"Goal → Roadmap → Example → Execute",chatSub:"तुम्हारा AI guider — goal पूछेगा, roadmap + example देगा, फिर साथ में execute करेगा। <b>Free रास्ता</b> या <span class=\"gold\">₹49 AI रास्ता</span>, दोनों साफ़।",
@@ -2616,18 +2713,18 @@ T.hi={
   ["पहला सैंपल काम शुरू करो","छोटा हो, पर आज शुरू हो",25],
   ["कल का मिशन लिखकर सो जाओ","सुबह उठकर सोचना नहीं पड़ेगा",25]
  ],
- popular:"सबसे लोकप्रिय",perMonth:"/महीना",
+ popular:"सबसे ज़्यादा Value · रोज़ ₹33",perMonth:"/महीना",perDay:function(n){return "≈ रोज़ के ₹"+n},entryTag:"Entry — यहीं से शुरू करो",
  plans:[
-  {name:"Free",amt:"₹0",mode:"✎ MANUAL MODE — मेहनत तुम्हारी",ai:false,hot:false,cta:"Free शुरू करो",features:[
-    "Free वेबसाइट बनाना — pages, products, order button","Free इमेज और वीडियो — standard quality","Automation templates + NEXUS mini chat","90-दिन रोडमैप + रोज़ मिशन लिस्ट"],off:["Higher resolution ₹49 pack में है"]},
-  {name:"Starter",amt:"₹49",mode:"✦ AI MODE — काम AI का",ai:true,hot:false,cta:"₹49 से AI अनलॉक करो",features:[
-    "Free की सब चीज़ें","Higher-resolution इमेज और वीडियो","AI automation — plan, scripts, रोज़ के tasks","AI बनाएगा, तुम बस upload करोगे"],off:[]},
-  {name:"Builder",amt:"₹199",mode:"✦ AI MODE — ज़्यादा पावर",ai:true,hot:true,cta:"Builder बनो",features:[
-    "Starter की सब चीज़ें","AI नीश + कॉम्पिटिटर रिसर्च","AI ऑफर और कीमत तैयार करेगा","AI DM जवाब + फॉलो-अप प्लान"],off:[]},
-  {name:"Growth",amt:"₹599",mode:"✦ AI MODE — पूरा सिस्टम",ai:true,hot:false,cta:"Growth चुनो — ₹599",features:[
+  {name:"Free",goal:"<b>तुम्हारा goal:</b> सीखो और पहली चीज़ बनाओ",amt:"₹0",mode:"✎ MANUAL MODE — मेहनत तुम्हारी",ai:false,hot:false,cta:"Free शुरू करो",features:[
+    "Free वेबसाइट बनाना — pages, products, order button","Free इमेज और वीडियो — standard quality","Automation templates + NEXUS mini chat","90-दिन रोडमैप + रोज़ मिशन लिस्ट"],off:["Higher resolution ₹49 pack में है","Free files पर \u201cMade with NEXUS\u201d mark रहेगा"]},
+  {name:"पहला कदम",goal:"<b>तुम्हारा goal:</b> पहला कदम उठाओ — AI तुम्हारे लिए काम शुरू करे",amt:"₹49",mode:"✦ AI MODE — काम AI का",ai:true,hot:false,entry:true,cta:"₹49 से AI अनलॉक करो",features:[
+    "Free की सब चीज़ें","Higher-resolution इमेज और वीडियो","तुम्हारी files पर \u201cMade with NEXUS\u201d mark नहीं","AI automation — plan, scripts, रोज़ के tasks","AI बनाएगा, तुम बस upload करोगे"],off:[]},
+  {name:"Builder",goal:"<b>तुम्हारा goal:</b> AI research से पहले clients लाओ",amt:"₹199",mode:"✦ AI MODE — ज़्यादा पावर",ai:true,hot:false,cta:"Builder बनो",features:[
+    "पहला कदम की सब चीज़ें","AI नीश + कॉम्पिटिटर रिसर्च","AI ऑफर और कीमत तैयार करेगा","AI DM जवाब + फॉलो-अप प्लान"],off:[]},
+  {name:"Business चलाओ",goal:"<b>तुम्हारा goal:</b> रोज़ business चलाओ, system AI संभाले",amt:"₹599",mode:"✦ AI MODE — पूरा सिस्टम",ai:true,hot:false,cta:"Growth चुनो — ₹599",features:[
     "Builder की सब चीज़ें","AI पूरा कंटेंट कैलेंडर बनाएगा","AI साप्ताहिक प्रोग्रेस रिपोर्ट देगा","नए फीचर सबसे पहले"],off:[]},
-  {name:"Pro",amt:"₹999",mode:"✦ AI MODE — सबसे ज़्यादा Counts",ai:true,hot:false,cta:"Pro चुनो — ₹999",features:[
-    "Growth की सब चीज़ें","सबसे ज़्यादा monthly counts (नीचे देखो)","AI पर्सनल स्ट्रैटेजी सेशन प्लान","सबसे पहले सपोर्ट"],off:[]}
+  {name:"Empire बनाओ",goal:"<b>तुम्हारा goal:</b> पूरा empire बनाओ — सबसे ज़्यादा counts, पहली priority",amt:"₹999",mode:"✦ AI MODE — सबसे ज़्यादा Counts",ai:true,hot:true,cta:"Empire बनाओ — ₹999",features:[
+    "Business चलाओ की सब चीज़ें","सबसे ज़्यादा monthly counts (नीचे देखो)","AI पर्सनल स्ट्रैटेजी सेशन प्लान","सबसे पहले सपोर्ट"],off:[]}
  ],
  terms:[
   ["Data & Privacy — तुम्हारा डेटा, तुम्हारी मर्ज़ी",[
@@ -2716,7 +2813,7 @@ T.hi={
    "हफ़्ता 4: रोज़ 10 DM। पहला पायलट क्लाइंट लक्ष्य।\n\n"+
    "नोट: ये प्लान तुमने खुद भरा है (Free manual mode)।\n"+
    "Paid प्लान में AI ये प्लान, स्क्रिप्ट और रिसर्च\n"+
-   "तुम्हारे लिए अपने आप बना देगा।";
+   "तुम्हारे लिए अपने आप बना देगा।\n\n— Made with NEXUS · Empire System (free)";
   }
  }
 };
@@ -2730,9 +2827,9 @@ T.hg={
  s:{
   navTruth:"Sach",navSystem:"System",navRoadmap:"90 Din",exploreNav:"Explore",navDemo:"Demo",navTools:"Free Tools",navPlans:"Plans",navFaq:"Sawaal",navLogin:"Login",navCta:"Free Shuru Karo",
   heroTag:"Free To Start · Website · Images · Videos",exploreTitle:"Empire System Explore karo",exploreSub:"Saare sections · 12 free tools · 6 businesses · plans — tap karke dekho",
-  heroH1:'<span class="line l1"><span>Free <span class="g">Website.</span></span></span><span class="line l2"><span>Free Images Aur Videos.</span></span><span class="line l3"><span><span class="gold">₹49</span> = Higher Resolution.</span></span>',
-  heroSub:"<b>₹0</b> se shuru karo: apni <b>website</b> banao, <b>images</b> aur <b>videos / reels</b> banao, aur hamare tools aur templates se roz ka kaam automate karo — standard quality me, bilkul free. Aur sharp chahiye? <b>₹49 pack</b> me <b>higher-resolution</b> images-videos aur AI automation unlock hoga, jo kaam tumhare liye karega. Tum bas upload karoge.",
-  heroCta1:"NEXUS AI Se Chat Karo — Free →",heroCta2:"₹49 Higher-Resolution Pack", heroNote:"// free downloads standard quality me, mini chat se hi · ₹49 pack NEXUS Pay checkout se — UPI payment, owner verify karega · income ki guarantee nahi",
+  heroH1:'<span class="line l1"><span>Apna <span class="g">Business</span> Shuru Karo.</span></span><span class="line l2"><span>Bina Confusion.</span></span><span class="line l3"><span><span class="gold">Bina Badi Fees.</span></span></span>',
+  heroSub:"<b>12 free tools</b>, <b>6 business roadmap</b> aur NEXUS AI guider — free <b>website, images aur videos</b> standard quality me. Pehle free me banao, pasand aaye tab sirf <b>₹49</b> se AI shuru karo.",
+  heroCta1:"Free Me Banao →",heroCta2:"Plans Dekho", heroNote:"// free downloads standard quality me, mini chat se hi · ₹49 pack NEXUS Pay checkout se — UPI payment, owner verify karega · income ki guarantee nahi",
   reverseLine:"<b>Hamari agency AI kaise bani hai:</b> humne reverse-study kiya ki bade AI models kisi kaam ko kaise todte hain — prompt → steps → output — aur wahi tareeka <span class=\"gold\">NEXUS, hamari apni agency AI</span> me program kiya. Koi copied model nahi. Hamara system, tumhari website, image, video aur automation ke liye bana hai. Iska mini chat yahin try karo →",
   chatTitle:"NEXUS AI",chatLive:"Mini Chat · Turant",
   guideSteps:"Goal → Roadmap → Example → Execute",chatSub:"Tumhara AI guider — goal poochhega, roadmap + example dega, phir saath me execute karega. <b>Free rasta</b> ya <span class=\"gold\">₹49 AI rasta</span>, dono saaf.",
@@ -3101,18 +3198,18 @@ T.hg={
   ["Pehla sample kaam shuru karo","Chhota ho, par aaj shuru ho",25],
   ["Kal ka mission likh ke so jao","Subah uthke sochna nahi padega",25]
  ],
- popular:"Sabse Popular",perMonth:"/month",
+ popular:"Sabse Zyada Value · Roz Ke ₹33",perMonth:"/month",perDay:function(n){return "≈ roz ke ₹"+n},entryTag:"Entry — Yahi Se Shuru Karo",
  plans:[
-  {name:"Free",amt:"₹0",mode:"✎ MANUAL MODE — Mehnat Tumhari",ai:false,hot:false,cta:"Free Shuru Karo",features:[
-    "Free website banana — pages, products, order button","Free images aur videos — standard quality","Automation templates + NEXUS mini chat","90-din roadmap + roz mission list"],off:["Higher resolution ₹49 pack me hai"]},
-  {name:"Starter",amt:"₹49",mode:"✦ AI MODE — Kaam AI Ka",ai:true,hot:false,cta:"₹49 Se AI Unlock Karo",features:[
-    "Free ki sab cheezein","Higher-resolution images aur videos","AI automation — plan, scripts, roz ke tasks","AI banayega, tum bas upload karoge"],off:[]},
-  {name:"Builder",amt:"₹199",mode:"✦ AI MODE — Zyada Power",ai:true,hot:true,cta:"Builder Bano",features:[
-    "Starter ki sab cheezein","AI niche + competitor research","AI offer aur price taiyaar karega","AI DM reply + follow-up plan"],off:[]},
-  {name:"Growth",amt:"₹599",mode:"✦ AI MODE — Full System",ai:true,hot:false,cta:"Growth Chuno — ₹599",features:[
+  {name:"Free",goal:"<b>Tumhara goal:</b> seekho aur pehli cheez banao",amt:"₹0",mode:"✎ MANUAL MODE — Mehnat Tumhari",ai:false,hot:false,cta:"Free Shuru Karo",features:[
+    "Free website banana — pages, products, order button","Free images aur videos — standard quality","Automation templates + NEXUS mini chat","90-din roadmap + roz mission list"],off:["Higher resolution ₹49 pack me hai","Free files par \u201cMade with NEXUS\u201d mark rahega"]},
+  {name:"Pehla Kadam",goal:"<b>Tumhara goal:</b> pehla kadam uthao — AI tumhare liye kaam shuru kare",amt:"₹49",mode:"✦ AI MODE — Kaam AI Ka",ai:true,hot:false,entry:true,cta:"₹49 Se AI Unlock Karo",features:[
+    "Free ki sab cheezein","Higher-resolution images aur videos","Tumhari files par \u201cMade with NEXUS\u201d mark nahi","AI automation — plan, scripts, roz ke tasks","AI banayega, tum bas upload karoge"],off:[]},
+  {name:"Builder",goal:"<b>Tumhara goal:</b> AI research se pehle clients lao",amt:"₹199",mode:"✦ AI MODE — Zyada Power",ai:true,hot:false,cta:"Builder Bano",features:[
+    "Pehla Kadam ki sab cheezein","AI niche + competitor research","AI offer aur price taiyaar karega","AI DM reply + follow-up plan"],off:[]},
+  {name:"Business Chalao",goal:"<b>Tumhara goal:</b> roz business chalao, system AI sambhale",amt:"₹599",mode:"✦ AI MODE — Full System",ai:true,hot:false,cta:"Growth Chuno — ₹599",features:[
     "Builder ki sab cheezein","AI poora content calendar banayega","AI weekly progress report dega","Priority naye features pehle"],off:[]},
-  {name:"Pro",amt:"₹999",mode:"✦ AI MODE — Sabse Zyada Counts",ai:true,hot:false,cta:"Pro Chuno — ₹999",features:[
-    "Growth ki sab cheezein","Sabse zyada monthly counts (neeche dekho)","AI personal strategy session plan","Sabse pehle support"],off:[]}
+  {name:"Empire Banao",goal:"<b>Tumhara goal:</b> poora empire banao — sabse zyada counts, pehli priority",amt:"₹999",mode:"✦ AI MODE — Sabse Zyada Counts",ai:true,hot:true,cta:"Empire Banao — ₹999",features:[
+    "Business Chalao ki sab cheezein","Sabse zyada monthly counts (neeche dekho)","AI personal strategy session plan","Sabse pehle support"],off:[]}
  ],
  terms:[
   ["Data & Privacy — Tumhara Data, Tumhari Marzi",[
@@ -3201,7 +3298,7 @@ T.hg={
    "HAFTA 4: Roz 10 DM. Pehla pilot client target.\n\n"+
    "Note: Ye plan tumne khud bhara hai (Free manual mode).\n"+
    "Paid plan me AI ye plan, script aur research\n"+
-   "tumhare liye automatically bana dega.";
+   "tumhare liye automatically bana dega.\n\n— Made with NEXUS · Empire System (free)";
   }
  }
 };
@@ -3336,7 +3433,9 @@ function renderPlanSummary(){
 function renderPlans(){
   $("#planGrid").innerHTML=L().plans.map(function(p,i){
     return '<article class="plan'+(p.hot?" hot":"")+(i===selectedPlan?" selected":"")+'" data-plan="'+i+'">'+(p.hot?'<span class="pop">'+L().popular+"</span>":"")+
-    '<div class="pname">'+p.name+'</div><div class="amt">'+p.amt+"<small>"+L().perMonth+"</small></div>"+
+    '<div class="pname">'+p.name+'</div>'+(p.goal?'<p class="goal-line">'+p.goal+"</p>":"")+'<div class="amt">'+p.amt+"<small>"+L().perMonth+"</small></div>"+
+    (p.ai?'<div class="perday">'+L().perDay(Math.round(parseInt(p.amt.replace(/[^0-9]/g,""),10)/30))+"</div>":"")+
+    (p.entry?'<span class="entry-tag">'+L().entryTag+"</span>":"")+
     '<div class="mode '+(p.ai?"mode-ai":"mode-manual")+'">'+p.mode+"</div><ul>"+
     p.features.map(function(f){return "<li>"+f+"</li>"}).join("")+
     p.off.map(function(f){return '<li class="off">'+f+"</li>"}).join("")+
@@ -3358,7 +3457,7 @@ en:{sub:"Trusted Payment by NEXUS",steps:["Pay","Proof","Verify"],month:"1 month
  planPrice:"Plan price",extra:"Extra charges",total:"Total payable",method:"Payment method",
  upi:"UPI",upiSub:"Trusted Payment by NEXUS",
  paidBtn:"I have paid → Add proof",paidHint:"After paying, add proof — the owner verifies before activation.",
- payUpi:"Pay {amt} with UPI →",proofBtn:"Payment done? Add proof →",trust:"Paid directly to <b>NEXUS</b> — Trusted Payment by NEXUS",copyUpi:"Copy UPI ID — paste in your app",copyUpiDone:"UPI ID copied — paste it in Google Pay / PhonePe ✓",appLabel:"Tap your UPI app — it opens directly:",upiNote:"Amount + NEXUS name are prefilled. Enter your PIN only inside your own UPI app.",waiting:"Your UPI app should be open — enter your PIN there, complete the payment, then come back here. The Thank You screen will appear on its own.",noApp:"<b>App didn't open?</b> 1) Tap your app button above again — Google Pay, PhonePe, Paytm or BHIM. 2) Still stuck? Tap <b>Copy UPI ID</b> above, open your UPI app, paste the ID and pay <b>{amt}</b>. 3) Reading this inside Instagram or another app? Open this link in <b>Safari or Chrome</b> first — iPhone only opens UPI apps from a real browser.",browserHint:"iPhone: tap Google Pay / PhonePe / Paytm / BHIM above. Android: the big Pay button opens your UPI app chooser.",returnQuick:"You're back. If the payment completed in your UPI app, tap Add proof below. If not, tap Pay again.",thanksH:"Thank You, Builder!",thanksLine:"Payment has gone to <b>Ujjwal Kanojiya, owner of NEXUS</b>.",thanksHonest:"Honest status: this screen is not payment proof. <b>Verification is pending</b> — the owner checks your UTR/screenshot and then activates the plan. If the payment did not complete, pay again below.",verifyChip:"◐ Verification Pending",thanksProof:"Add proof — UTR / screenshot →",thanksRetry:"Payment didn't complete? Pay again",copyOrder:"Copy Order ID",orderCopied:"Order ID copied ✓",
+ payUpi:"Pay {amt} with UPI →",proofBtn:"Payment done? Add proof →",trust:"Paid directly to <b>NEXUS</b> — Trusted Payment by NEXUS",trustLine:"<b>Safe payment:</b> your PIN is entered only inside your own UPI app. This website never asks for your PIN or OTP. You get an Order ID instantly, and the refund policy is linked below.",copyUpi:"Copy UPI ID — paste in your app",copyUpiDone:"UPI ID copied — paste it in Google Pay / PhonePe ✓",appLabel:"Tap your UPI app — it opens directly:",upiNote:"Amount + NEXUS name are prefilled. Enter your PIN only inside your own UPI app.",waiting:"Your UPI app should be open — enter your PIN there, complete the payment, then come back here. The Thank You screen will appear on its own.",noApp:"<b>App didn't open?</b> 1) Tap your app button above again — Google Pay, PhonePe, Paytm or BHIM. 2) Still stuck? Tap <b>Copy UPI ID</b> above, open your UPI app, paste the ID and pay <b>{amt}</b>. 3) Reading this inside Instagram or another app? Open this link in <b>Safari or Chrome</b> first — iPhone only opens UPI apps from a real browser.",browserHint:"iPhone: tap Google Pay / PhonePe / Paytm / BHIM above. Android: the big Pay button opens your UPI app chooser.",returnQuick:"You're back. If the payment completed in your UPI app, tap Add proof below. If not, tap Pay again.",thanksH:"Thank You, Builder!",thanksLine:"Payment has gone to <b>Ujjwal Kanojiya, owner of NEXUS</b>.",thanksHonest:"Honest status: this screen is not payment proof. <b>Verification is pending</b> — the owner checks your UTR/screenshot and then activates the plan. If the payment did not complete, pay again below.",verifyChip:"◐ Verification Pending",thanksProof:"Add proof — UTR / screenshot →",thanksRetry:"Payment didn't complete? Pay again",copyOrder:"Copy Order ID",orderCopied:"Order ID copied ✓",
  cancel:"Cancel",refund:"Refund policy",order:"Order",
  proofH:"Add payment proof",proofSub:"So the owner can verify your payment and activate the plan.",
  name:"Your name",contact:"Mobile number or email",contactHint:"(plan activates on this)",
@@ -3382,7 +3481,7 @@ hi:{sub:"Trusted Payment by NEXUS",steps:["पेमेंट","Proof","Verify"]
  planPrice:"प्लान कीमत",extra:"अतिरिक्त चार्ज",total:"कुल देय",method:"पेमेंट तरीका",
  upi:"UPI",upiSub:"Trusted Payment by NEXUS",
  paidBtn:"पेमेंट कर दिया है → Proof दो",paidHint:"पेमेंट के बाद proof दो — मालिक जाँच के बाद चालू करेगा।",
- payUpi:"{amt} UPI से पेमेंट करो →",proofBtn:"पेमेंट हो गया? Proof दो →",trust:"सीधा <b>NEXUS</b> को पेमेंट — Trusted Payment by NEXUS",copyUpi:"UPI ID copy करो — app में paste करो",copyUpiDone:"UPI ID copy हो गई — Google Pay / PhonePe में paste करो ✓",appLabel:"अपना UPI app tap करो — सीधे खुलेगा:",upiNote:"Amount + NEXUS नाम भरा हुआ मिलेगा। PIN सिर्फ़ अपने UPI app में डालो।",waiting:"तुम्हारा UPI app खुल गया होगा — वहाँ PIN डालकर पेमेंट पूरा करो, फिर यहाँ वापस आओ। Thank You screen अपने आप दिखेगी।",noApp:"<b>App नहीं खुला?</b> 1) ऊपर अपने app का button फिर दबाओ — Google Pay, PhonePe, Paytm या BHIM। 2) फिर भी नहीं? ऊपर <b>UPI ID copy</b> दबाओ, अपना UPI app खोलो, ID paste करके <b>{amt}</b> पेमेंट करो। 3) Instagram या किसी दूसरे app के अंदर पढ़ रहे हो? पहले ये link <b>Safari या Chrome</b> में खोलो — iPhone UPI app सिर्फ़ असली browser से खोलता है।",browserHint:"iPhone: ऊपर Google Pay / PhonePe / Paytm / BHIM दबाओ। Android: बड़ा Pay button तुम्हारा UPI app chooser खोलेगा।",returnQuick:"तुम वापस आ गए। पेमेंट UPI app में पूरा हुआ हो तो नीचे proof दो। नहीं हुआ तो फिर से Pay दबाओ।",thanksH:"धन्यवाद, Builder!",thanksLine:"पेमेंट <b>NEXUS के owner Ujjwal Kanojiya</b> को गया है।",thanksHonest:"ईमानदार स्थिति: ये screen पेमेंट का proof नहीं है। <b>Verification बाकी है</b> — owner तुम्हारा UTR/screenshot जाँचकर प्लान चालू करेगा। पेमेंट पूरा न हुआ हो तो नीचे फिर से पेमेंट करो।",verifyChip:"◐ Verification बाकी है",thanksProof:"Proof दो — UTR / screenshot →",thanksRetry:"पेमेंट पूरा नहीं हुआ? फिर से पेमेंट करो",copyOrder:"Order ID copy करो",orderCopied:"Order ID copy हो गई ✓",
+ payUpi:"{amt} UPI से पेमेंट करो →",proofBtn:"पेमेंट हो गया? Proof दो →",trust:"सीधा <b>NEXUS</b> को पेमेंट — Trusted Payment by NEXUS",trustLine:"<b>सुरक्षित पेमेंट:</b> PIN सिर्फ़ तुम्हारे अपने UPI app में डलेगा। ये website तुम्हारा PIN या OTP कभी नहीं माँगती। Order ID तुरंत मिलेगा, और refund policy नीचे linked है।",copyUpi:"UPI ID copy करो — app में paste करो",copyUpiDone:"UPI ID copy हो गई — Google Pay / PhonePe में paste करो ✓",appLabel:"अपना UPI app tap करो — सीधे खुलेगा:",upiNote:"Amount + NEXUS नाम भरा हुआ मिलेगा। PIN सिर्फ़ अपने UPI app में डालो।",waiting:"तुम्हारा UPI app खुल गया होगा — वहाँ PIN डालकर पेमेंट पूरा करो, फिर यहाँ वापस आओ। Thank You screen अपने आप दिखेगी।",noApp:"<b>App नहीं खुला?</b> 1) ऊपर अपने app का button फिर दबाओ — Google Pay, PhonePe, Paytm या BHIM। 2) फिर भी नहीं? ऊपर <b>UPI ID copy</b> दबाओ, अपना UPI app खोलो, ID paste करके <b>{amt}</b> पेमेंट करो। 3) Instagram या किसी दूसरे app के अंदर पढ़ रहे हो? पहले ये link <b>Safari या Chrome</b> में खोलो — iPhone UPI app सिर्फ़ असली browser से खोलता है।",browserHint:"iPhone: ऊपर Google Pay / PhonePe / Paytm / BHIM दबाओ। Android: बड़ा Pay button तुम्हारा UPI app chooser खोलेगा।",returnQuick:"तुम वापस आ गए। पेमेंट UPI app में पूरा हुआ हो तो नीचे proof दो। नहीं हुआ तो फिर से Pay दबाओ।",thanksH:"धन्यवाद, Builder!",thanksLine:"पेमेंट <b>NEXUS के owner Ujjwal Kanojiya</b> को गया है।",thanksHonest:"ईमानदार स्थिति: ये screen पेमेंट का proof नहीं है। <b>Verification बाकी है</b> — owner तुम्हारा UTR/screenshot जाँचकर प्लान चालू करेगा। पेमेंट पूरा न हुआ हो तो नीचे फिर से पेमेंट करो।",verifyChip:"◐ Verification बाकी है",thanksProof:"Proof दो — UTR / screenshot →",thanksRetry:"पेमेंट पूरा नहीं हुआ? फिर से पेमेंट करो",copyOrder:"Order ID copy करो",orderCopied:"Order ID copy हो गई ✓",
  cancel:"रद्द करो",refund:"Refund policy",order:"Order",
  proofH:"पेमेंट proof दो",proofSub:"ताकि मालिक पेमेंट जाँचकर प्लान चालू कर सके।",
  name:"तुम्हारा नाम",contact:"Mobile number या email",contactHint:"(प्लान इसी पर चालू होगा)",
@@ -3406,7 +3505,7 @@ hg:{sub:"Trusted Payment by NEXUS",steps:["Payment","Proof","Verify"],month:"1 m
  planPrice:"Plan price",extra:"Extra charges",total:"Total payable",method:"Payment method",
  upi:"UPI",upiSub:"Trusted Payment by NEXUS",
  paidBtn:"Payment kar diya hai → Proof do",paidHint:"Payment ke baad proof do, owner verify karega.",
- payUpi:"{amt} UPI se payment karo →",proofBtn:"Payment ho gaya? Proof do →",trust:"Seedha <b>NEXUS</b> ko payment — Trusted Payment by NEXUS",copyUpi:"UPI ID copy karo — app me paste karo",copyUpiDone:"UPI ID copy ho gayi — Google Pay / PhonePe me paste karo ✓",appLabel:"Apna UPI app tap karo — seedha khulega:",upiNote:"Amount + NEXUS naam bhara hua milega. PIN sirf apne UPI app me dalo.",waiting:"Tumhara UPI app khul gaya hoga — wahan PIN dal kar payment poora karo, phir yahan wapas aao. Thank You screen apne aap dikhegi.",noApp:"<b>App nahi khula?</b> 1) Upar apne app ka button phir dabao — Google Pay, PhonePe, Paytm ya BHIM. 2) Phir bhi nahi? Upar <b>UPI ID copy</b> dabao, apna UPI app kholo, ID paste karke <b>{amt}</b> payment karo. 3) Instagram ya kisi dusre app ke andar padh rahe ho? Pehle ye link <b>Safari ya Chrome</b> me kholo — iPhone UPI app sirf asli browser se kholta hai.",browserHint:"iPhone: upar Google Pay / PhonePe / Paytm / BHIM dabao. Android: bada Pay button tumhara UPI app chooser kholega.",returnQuick:"Tum wapas aa gaye. Payment UPI app me poora hua ho to neeche proof do. Nahi hua to phir se Pay dabao.",thanksH:"Thank You, Builder!",thanksLine:"Payment <b>NEXUS ke owner Ujjwal Kanojiya</b> ko gaya hai.",thanksHonest:"Sach ye hai: ye screen payment ka proof nahi hai. <b>Verification pending hai</b> — owner tumhara UTR/screenshot check karke plan activate karega. Payment poora na hua ho to neeche phir se payment karo.",verifyChip:"◐ Verification Pending",thanksProof:"Proof do — UTR / screenshot →",thanksRetry:"Payment poora nahi hua? Phir se payment karo",copyOrder:"Order ID copy karo",orderCopied:"Order ID copy ho gayi ✓",
+ payUpi:"{amt} UPI se payment karo →",proofBtn:"Payment ho gaya? Proof do →",trust:"Seedha <b>NEXUS</b> ko payment — Trusted Payment by NEXUS",trustLine:"<b>Safe payment:</b> PIN sirf tumhare apne UPI app me dalega. Ye website tumhara PIN ya OTP kabhi nahi mangti. Order ID turant milega, aur refund policy neeche linked hai.",copyUpi:"UPI ID copy karo — app me paste karo",copyUpiDone:"UPI ID copy ho gayi — Google Pay / PhonePe me paste karo ✓",appLabel:"Apna UPI app tap karo — seedha khulega:",upiNote:"Amount + NEXUS naam bhara hua milega. PIN sirf apne UPI app me dalo.",waiting:"Tumhara UPI app khul gaya hoga — wahan PIN dal kar payment poora karo, phir yahan wapas aao. Thank You screen apne aap dikhegi.",noApp:"<b>App nahi khula?</b> 1) Upar apne app ka button phir dabao — Google Pay, PhonePe, Paytm ya BHIM. 2) Phir bhi nahi? Upar <b>UPI ID copy</b> dabao, apna UPI app kholo, ID paste karke <b>{amt}</b> payment karo. 3) Instagram ya kisi dusre app ke andar padh rahe ho? Pehle ye link <b>Safari ya Chrome</b> me kholo — iPhone UPI app sirf asli browser se kholta hai.",browserHint:"iPhone: upar Google Pay / PhonePe / Paytm / BHIM dabao. Android: bada Pay button tumhara UPI app chooser kholega.",returnQuick:"Tum wapas aa gaye. Payment UPI app me poora hua ho to neeche proof do. Nahi hua to phir se Pay dabao.",thanksH:"Thank You, Builder!",thanksLine:"Payment <b>NEXUS ke owner Ujjwal Kanojiya</b> ko gaya hai.",thanksHonest:"Sach ye hai: ye screen payment ka proof nahi hai. <b>Verification pending hai</b> — owner tumhara UTR/screenshot check karke plan activate karega. Payment poora na hua ho to neeche phir se payment karo.",verifyChip:"◐ Verification Pending",thanksProof:"Proof do — UTR / screenshot →",thanksRetry:"Payment poora nahi hua? Phir se payment karo",copyOrder:"Order ID copy karo",orderCopied:"Order ID copy ho gayi ✓",
  cancel:"Cancel",refund:"Refund policy",order:"Order",
  proofH:"Payment proof do",proofSub:"Taaki owner payment check karke plan activate kar sake.",
  name:"Tumhara naam",contact:"Mobile number ya email",contactHint:"(plan isi par activate hoga)",
@@ -3485,7 +3584,8 @@ function renderPay(){
     '<div class="pay-actions"><a class="btn btn-green" id="payUpiBtn" target="_top" href="'+upiHref+'">'+t.payUpi.replace("{amt}",esc(p.amt))+'</a>'+appsHtml+
     '<button type="button" class="btn btn-ghost" id="payPaid">'+t.proofBtn+'</button><button type="button" class="pay-copy-upi" id="payCopyUpi">'+t.copyUpi+'</button></div>'+
     '<p class="pay-trust"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>'+t.trust+'</span></p>'+
-    '<p class="pay-note" style="text-align:center">'+t.upiNote+'</p>'+
+    '<p class="pay-trustline">'+t.trustLine+'</p>'+
+    '<p class="pay-note" style="text-align:center;margin-top:12px">'+t.upiNote+'</p>'+
     '<p class="pay-note" style="text-align:center;margin-top:6px;font-size:.8rem">'+t.browserHint+'</p>'+
     (payState.fallback?'<div class="pay-fallback" role="status"><p>'+t.noApp.replace("{amt}",esc(p.amt))+'</p></div>':
      payState.awaiting?'<div class="pay-waiting" role="status"><span class="wdot" aria-hidden="true"></span><div><p>'+t.waiting+'</p></div></div>':
@@ -4723,7 +4823,7 @@ function genWebsite(topic){
   "</div></section><section><h2>About</h2><p>Your story in 3 lines — who you are, why you started, why people can trust you.</p></section>"+
   "<section id=\"order\"><h2>Contact / Order</h2><p>Add your WhatsApp number or Instagram handle here.</p>"+
   "<a class=\"btn\" href=\"#\">Message Us</a></section>"+
-  "<section><small>Made free with Empire System · Standard quality · Higher resolution in the ₹49 pack</small></section>"+
+  "<section><small>Made with NEXUS · Empire System — free, standard quality. Higher resolution + no mark in the ₹49 pack.</small></section>"+
   "</body></html>";
   downloadBlob(new Blob([html],{type:"text/html"}),"my-free-website.html");
 }
@@ -4750,7 +4850,7 @@ function paintPoster(ctx,W,H,topic,sub){
   ctx.fillStyle="#ffc94d";ctx.font="800 "+Math.round(W*.05)+"px system-ui,sans-serif";
   wrapText(ctx,sub,W/2,H*.34+used*W*.125+H*.07,W*.8,W*.065,3);
   ctx.fillStyle="#9db8a4";ctx.font="600 "+Math.round(W*.034)+"px monospace";
-  ctx.fillText("FREE · STANDARD QUALITY",W/2,H*.92);
+  ctx.fillText("MADE WITH NEXUS · EMPIRE SYSTEM",W/2,H*.92);
 }
 function genImage(topic){
   var cv=document.createElement("canvas");cv.width=720;cv.height=900;
@@ -4761,7 +4861,7 @@ function genVideo(topic,btn){
   var c=L().chat;
   if(typeof MediaRecorder==="undefined"||!document.createElement("canvas").captureStream){
     addMsg(c.dlNoVideo,"bot");
-    downloadBlob(new Blob(["VIDEO SCRIPT — "+topic+"\n\n0-2s Hook: say the result first, face to camera.\n2-8s Show the work, 3 fast cuts.\n8-13s Proof: before -> after.\n13-15s End: Day 1 starts today + loop to hook.\nCaption: Started from zero, with a system. Day 1.\n"],{type:"text/plain"}),"free-video-script.txt");
+    downloadBlob(new Blob(["VIDEO SCRIPT — "+topic+"\n\n0-2s Hook: say the result first, face to camera.\n2-8s Show the work, 3 fast cuts.\n8-13s Proof: before -> after.\n13-15s End: Day 1 starts today + loop to hook.\nCaption: Started from zero, with a system. Day 1.\n\n— Made with NEXUS · Empire System (free · standard quality)\n"],{type:"text/plain"}),"free-video-script.txt");
     return;
   }
   btn.disabled=true;btn.textContent=c.dlMaking;
@@ -4784,14 +4884,14 @@ function genVideo(topic,btn){
   })(start);
 }
 function genAutomation(topic){
-  var txt="AUTOMATION PLAN — "+topic+"\nMade free with NEXUS mini chat (Empire System)\n\n"+
+  var txt="AUTOMATION PLAN — "+topic+"\nMade with NEXUS · Empire System (free · standard quality)\n\n"+
   "DAILY (auto list every morning)\n1. One content post  2. 10 DMs  3. Follow up yesterday's replies  4. Tick today's mission\n\n"+
   "7-DAY CONTENT CALENDAR\nDay 1: Your story  Day 2: Biggest mistake  Day 3: Behind the work  Day 4: Product demo\n"+
   "Day 5: Customer question  Day 6: Before/after  Day 7: Week result + next goal\n\n"+
   "DM REPLIES (copy-paste ready)\nPrice? -> \"Price is Rs.___. Delivery in ___ days. Shall I book yours?\"\n"+
   "Later -> \"No problem. I will remind you tomorrow — same price.\"\nOrder -> \"Done. Share your name + address, I will confirm.\"\n\n"+
   "FOLLOW-UP RULE: nobody who asked is forgotten. Message on Day 1, Day 3, Day 7.\n"+
-  "Higher resolution + full AI automation: Rs.49 pack (activates at launch).\n";
+  "Higher resolution + full AI automation + no Made-with-NEXUS mark: Rs.49 pack.\n";
   downloadBlob(new Blob([txt],{type:"text/plain"}),"automation-plan.txt");
 }
 function addDownloadAction(msgEl,q,forceKey){
@@ -4807,6 +4907,7 @@ function addDownloadAction(msgEl,q,forceKey){
     else if(key==="video")genVideo(topic,b);
     else genAutomation(topic);
     if(key!=="video")b.textContent=c.dlDone;
+    setTimeout(function(){addMsg(advT().dlCapture,"bot")},700);
   });
   msgEl.appendChild(document.createElement("br"));msgEl.appendChild(b);
 }
@@ -5016,30 +5117,30 @@ en:{
   ["Sample Reel Script","15-second reel script — hook, scenes, caption. This is the format AI writes for you in paid plans.","0–2s Hook: result first\n2–8s Show the work, 3 cuts\n13–15s End + loop to hook","Download Reel Script","script"],
   ["Sample 7-Day Plan","One week of daily missions for a beginner. Paid plans give this weekly, matched to your goal.","Day 1: Pick one skill\nDay 2: First post\nDay 3: 10 DMs …","Download 7-Day Plan","plan"]],
  foundingSpots:"First 20 Users",foundingH:"Founding Offer: First 20 Users Get The ₹49 Pack Free",
- foundingP:"Before charging anyone, I need real feedback. <b>The first 20 users get Starter (₹49 pack) free for one month</b> — full counts below, no card, no auto-charge. In return: use it honestly and tell me what is broken, slow or useless. After the month, you choose: continue at <b>₹49/month</b>, or drop back to Free. Nothing is charged without you choosing it. NEXUS Pay is live; founding access opens when login activates with server hosting, founding users first — this page will say so clearly, with the support contact published before the first rupee.",
+ foundingP:"Before charging anyone, I need real feedback. <b>The first 20 users get First Step (₹49 pack) free for one month</b> — full counts below, no card, no auto-charge. In return: use it honestly and tell me what is broken, slow or useless. After the month, you choose: continue at <b>₹49/month</b>, or drop back to Free. Nothing is charged without you choosing it. NEXUS Pay is live; founding access opens when login activates with server hosting, founding users first — this page will say so clearly, with the support contact published before the first rupee.",
  statusH:"Honest Status Board",statusLead:"What is live today, what is being built, and what comes next — in order. No launch date is promised until founding feedback is in; a fake date would be the first lie.",
  status:[
   ["● Live Now",["Free tools, quizzes, calculators, focus timer","NEXUS mini chat with real downloads","Free samples above (website, poster, script, plan)","6-business tour + 90-day roadmap","English / Hindi / Hinglish"]],
   ["◐ Being Built",["Login — Mobile OTP, Google & Apple (activates with server hosting)","Order tracking inside your account","Higher-resolution AI delivery (₹49 counts)","Full NEXUS AI chat connection (server hosting)","Account + saved progress","Dedicated support email / WhatsApp"]],
   ["○ Next, In Order",["1. Founding 20 free feedback month","2. Fix what founding users report","3. Dedicated support email + grievance officer","4. Formal invoice + in-account order tracking","5. Real reviews replace the empty slots"]]],
  deliverH:"Exact Deliverables Per Plan",
- deliverLead:"Counts are per month. Delivery time starts when you send your topic/brief. Revisions mean we redo that item with your correction — not a new item. Paid counts begin after owner verifies your payment; founding 20 test Starter counts free first.",
+ deliverLead:"Counts are per month. Delivery time starts when you send your topic/brief. Revisions mean we redo that item with your correction — not a new item. Paid counts begin after owner verifies your payment; founding 20 test First Step counts free first.",
  deliver:[
   ["Free","₹0",["<b>1 website file</b> + poster/video downloads via mini chat","Standard quality: poster <b>720×900</b>, video <b>540×960</b>","Templates, roadmap, daily mission list","Delivery: <b>instant</b>, on this page","Revisions: you edit the file yourself"]],
-  ["Starter","₹49",["<b>30 images/month</b> at 1080×1350","<b>12 reel scripts/month</b> (hook + scenes + caption)","<b>8 reel videos/month</b> at 1080×1920","<b>4 weekly plans/month</b> (7-day, goal-matched)","Delivery: <b>within 24 hours</b> of your brief","Revisions: <b>1 per item</b>"]],
+  ["First Step","₹49",["<b>30 images/month</b> at 1080×1350","<b>12 reel scripts/month</b> (hook + scenes + caption)","<b>8 reel videos/month</b> at 1080×1920","<b>4 weekly plans/month</b> (7-day, goal-matched)","Delivery: <b>within 24 hours</b> of your brief","Revisions: <b>1 per item</b>"]],
   ["Builder","₹199",["<b>60 images/month</b> at 1080×1350","<b>30 reel scripts/month</b>","<b>20 reel videos/month</b> at 1080×1920","<b>1 niche + competitor report/month</b>","<b>1 offer + pricing draft/month</b>, 20 DM/follow-up drafts","Delivery: <b>24 hours</b> · Revisions: <b>1 per item</b>"]],
-  ["Growth","₹599",["<b>120 images/month</b> at 1080×1350","<b>60 reel scripts/month</b>","<b>40 reel videos/month</b> at 1080×1920","<b>30-day content calendar</b> + 4 weekly reports","Delivery: <b>12–24 hours</b>","Revisions: <b>2 per item</b>"]],
-  ["Pro","₹999",["<b>200 images/month</b> at 1080×1350","<b>90 reel scripts/month</b>","<b>60 reel videos/month</b> at 1080×1920","Calendar + <b>1 strategy plan/month</b>","Delivery: <b>12–24 hours</b>, priority queue","Revisions: <b>3 per item</b> · support reply <b>within 24 hours</b>"]]],
+  ["Run The Business","₹599",["<b>120 images/month</b> at 1080×1350","<b>60 reel scripts/month</b>","<b>40 reel videos/month</b> at 1080×1920","<b>30-day content calendar</b> + 4 weekly reports","Delivery: <b>12–24 hours</b>","Revisions: <b>2 per item</b>"]],
+  ["Build The Empire","₹999",["<b>200 images/month</b> at 1080×1350","<b>90 reel scripts/month</b>","<b>60 reel videos/month</b> at 1080×1920","Calendar + <b>1 strategy plan/month</b>","Delivery: <b>12–24 hours</b>, priority queue","Revisions: <b>3 per item</b> · support reply <b>within 24 hours</b>"]]],
  refundH:"Refund Promise — In Writing",
  refund:["<b>7-day window:</b> first purchase, unused — full refund, no questions.","<b>Not delivered?</b> If we fail to deliver your counts, full refund for that month.","<b>How to ask:</b> DM <b>@nexus.a.anime</b> with your Order ID + UTR — refund returns to the payer\u2019s UPI account in <b>5–7 business days</b>.","<b>Cancel:</b> no auto-debit in NEXUS Pay, so simply do not renew. Access runs till the paid month ends."],
  supportH:"Support — Honest Contact",
- support:["<b>Right now:</b> DM on Instagram <b>@nexus.a.anime</b> — that is the real, working contact today.","<b>Payment support:</b> NEXUS Pay is live — for any payment question, DM your Order ID + UTR. A dedicated support email + grievance contact will be published here; we will not print a fake number.","<b>Reply time at launch:</b> within 24 hours on working days; Pro plan first in queue.","<b>Never:</b> we will never ask for your OTP, UPI PIN or bank password. Anyone who does is not us."],
+ support:["<b>Right now:</b> DM on Instagram <b>@nexus.a.anime</b> — that is the real, working contact today.","<b>Payment support:</b> NEXUS Pay is live — for any payment question, DM your Order ID + UTR. A dedicated support email + grievance contact will be published here; we will not print a fake number.","<b>Reply time at launch:</b> within 24 hours on working days; Build The Empire plan first in queue.","<b>Never:</b> we will never ask for your OTP, UPI PIN or bank password. Anyone who does is not us."],
  faq:[
   ["Will my money be wasted?","That fear is correct — most courses waste it. So do not pay first. Download the 4 free samples, use the free tools for a week, and only then judge. Founding 20 test the ₹49 pack free for a month with no card. If you do pay later: 7-day unused refund, and full refund if we do not deliver your counts. Your risk is capped; our delivery is counted."],
-  ["What if AI quality is bad?","Check it before paying — the sample poster, script and plan above are the real standard quality, not a showcase made by a designer. Paid plans raise resolution (1080×1350) and add revisions: 1 per item on Starter/Builder, 2 on Growth, 3 on Pro. If an item is still not usable after revisions, it does not count against your monthly total."],
+  ["What if AI quality is bad?","Check it before paying — the sample poster, script and plan above are the real standard quality, not a showcase made by a designer. Paid plans raise resolution (1080×1350) and add revisions: 1 per item on First Step/Builder, 2 on Run The Business, 3 on Build The Empire. If an item is still not usable after revisions, it does not count against your monthly total."],
   ["How exactly do I cancel?","NEXUS Pay has no auto-debit, so cancelling is simple: do not renew next month. You keep access till the paid month ends, then return to Free — your files, plans and progress stay yours. Nothing is charged again, ever, without you paying."],
   ["How do I pay? Is this even real?","Choose a paid plan — NEXUS Pay checkout opens with the clear total. Tap Pay with UPI — your app opens with amount and name prefilled, add your UTR or screenshot, and the owner verifies manually before activating. Enter your PIN only inside your own UPI app — we never ask for PIN or OTP. That honesty is exactly what makes this real."],
-  ["I am one of the first 20 — how do I join? Do I need a card?","No card, ever, for founding access. When login activates with server hosting, founding access opens with it and this page will announce it; the first 20 accounts get Starter free for one month. In return we ask one thing: honest feedback — what worked, what broke. After the month you choose ₹49 or Free; nothing auto-charges."],
+  ["I am one of the first 20 — how do I join? Do I need a card?","No card, ever, for founding access. When login activates with server hosting, founding access opens with it and this page will announce it; the first 20 accounts get First Step free for one month. In return we ask one thing: honest feedback — what worked, what broke. After the month you choose ₹49 or Free; nothing auto-charges."],
   ["You are one person. What if you stop?","Fair question. That is why plans are monthly with no lock-in, files you download are yours forever, and refunds cover undelivered counts. You are never locked into a year of anything. If Empire System ever shuts, paid users get refunded for the undelivered period — that is written in the refund promise above."]],
  scriptTxt:"SAMPLE REEL SCRIPT — Empire System (free sample)\nTopic: A clothing brand starting from zero\n\n0-2s  HOOK (face to camera): \"I started a clothing brand with zero rupees. Day 1.\"\n2-5s  SHOW: phone in hand, first design on screen. Text: \"Design ready.\"\n5-9s  SHOW: print partner / sample piece. Text: \"First sample ordered.\"\n9-13s PROOF: price math on screen. Text: \"Cost 350. Price 799.\"\n13-15s END: \"Day 2 tomorrow. Follow the build.\" (loop back to hook)\n\nCaption: Started from zero, with a system. Day 1 of building in public.\nPinned comment: What should Day 2 cover — design or pricing?\n\nPaid plans: 12-90 such scripts/month, written for your topic. Counts in the deliverables section.",
  planTxt:"SAMPLE 7-DAY PLAN — Empire System (free sample)\nFor: beginner, 2 hours/day, one skill\n\nDay 1: Pick ONE skill. Write your 90-day goal on paper.\nDay 2: Make and post your first piece of content. Ugly is fine.\nDay 3: Message 10 people who might need your skill. No selling, just talk.\nDay 4: Study 3 competitors. Note their price and offer.\nDay 5: Write your offer in one line: what, for whom, how much, how many days.\nDay 6: Post content #2. Reply to every comment and DM.\nDay 7: Review the week. What worked? Plan next week in 15 minutes.\n\nPaid plans: this plan weekly, matched to your goal and progress."
@@ -5064,30 +5165,30 @@ hi:{
   ["Sample Reel Script","15-second reel script — hook, scenes, caption। Paid plans में AI तुम्हारे लिए यही format लिखता है।","0–2s Hook: result पहले\n2–8s काम दिखाओ, 3 cuts\n13–15s End + hook पर loop","Reel Script Download करो","script"],
   ["Sample 7-दिन Plan","Beginner के लिए एक हफ़्ते के रोज़ के missions। Paid plans में ये हर हफ़्ते, तुम्हारे goal के हिसाब से मिलता है।","Day 1: एक skill चुनो\nDay 2: पहली post\nDay 3: 10 DMs …","7-दिन Plan Download करो","plan"]],
  foundingSpots:"पहले 20 Users",foundingH:"Founding Offer: पहले 20 Users को ₹49 Pack Free",
- foundingP:"किसी से पैसा लेने से पहले मुझे असली feedback चाहिए। <b>पहले 20 users को Starter (₹49 pack) एक महीना free मिलेगा</b> — नीचे वाले पूरे counts, कोई card नहीं, कोई auto-charge नहीं। बदले में: ईमानदारी से इस्तेमाल करो और बताओ क्या टूटा, slow या बेकार है। महीने के बाद फैसला तुम्हारा: <b>₹49/महीना</b> जारी रखो, या Free पर वापस आ जाओ। तुम्हारे चुने बिना कुछ charge नहीं होगा। NEXUS Pay live है; founding access server hosting के साथ login activate होने पर खुलेगा, founding users सबसे पहले — ये page साफ़ बताएगा, और पहला रुपया लेने से पहले support contact छपेगा।",
+ foundingP:"किसी से पैसा लेने से पहले मुझे असली feedback चाहिए। <b>पहले 20 users को पहला कदम (₹49 pack) एक महीना free मिलेगा</b> — नीचे वाले पूरे counts, कोई card नहीं, कोई auto-charge नहीं। बदले में: ईमानदारी से इस्तेमाल करो और बताओ क्या टूटा, slow या बेकार है। महीने के बाद फैसला तुम्हारा: <b>₹49/महीना</b> जारी रखो, या Free पर वापस आ जाओ। तुम्हारे चुने बिना कुछ charge नहीं होगा। NEXUS Pay live है; founding access server hosting के साथ login activate होने पर खुलेगा, founding users सबसे पहले — ये page साफ़ बताएगा, और पहला रुपया लेने से पहले support contact छपेगा।",
  statusH:"ईमानदार Status Board",statusLead:"आज क्या live है, क्या बन रहा है, और आगे क्या आएगा — क्रम में। Founding feedback आने तक कोई launch date का वादा नहीं; झूठी date ही पहला झूठ होती।",
  status:[
   ["● अभी Live",["Free tools, quizzes, calculators, focus timer","NEXUS mini chat, असली downloads के साथ","ऊपर वाले free samples (website, poster, script, plan)","6-business tour + 90-दिन roadmap","English / हिंदी / Hinglish"]],
   ["◐ बन रहा है",["Login — Mobile OTP, Google और Apple (server hosting के साथ activate होगा)","Account के अंदर order tracking","Higher-resolution AI delivery (₹49 counts)","पूरा NEXUS AI chat connection (server hosting)","Account + saved progress","Dedicated support email / WhatsApp"]],
   ["○ आगे, क्रम में",["1. Founding 20 का free feedback महीना","2. Founding users जो बताएँ, वो ठीक करना","3. Dedicated support email + grievance officer","4. Formal invoice + account में order tracking","5. खाली slots में असली reviews"]]],
  deliverH:"हर Plan के Exact Deliverables",
- deliverLead:"Counts प्रति महीना हैं। Delivery time तब से शुरू होता है जब तुम अपना topic/brief भेजते हो। Revision मतलब तुम्हारे correction के साथ वही item दोबारा — नया item नहीं। Paid counts मालिक के पेमेंट verify करने के बाद शुरू होंगे; founding 20 पहले Starter counts free test करेंगे।",
+ deliverLead:"Counts प्रति महीना हैं। Delivery time तब से शुरू होता है जब तुम अपना topic/brief भेजते हो। Revision मतलब तुम्हारे correction के साथ वही item दोबारा — नया item नहीं। Paid counts मालिक के पेमेंट verify करने के बाद शुरू होंगे; founding 20 पहले पहला कदम counts free test करेंगे।",
  deliver:[
   ["Free","₹0",["<b>1 website file</b> + mini chat से poster/video downloads","Standard quality: poster <b>720×900</b>, video <b>540×960</b>","Templates, roadmap, रोज़ mission list","Delivery: <b>तुरंत</b>, इसी page पर","Revisions: file तुम खुद edit करते हो"]],
-  ["Starter","₹49",["<b>30 images/महीना</b> 1080×1350 पर","<b>12 reel scripts/महीना</b> (hook + scenes + caption)","<b>8 reel videos/महीना</b> 1080×1920 पर","<b>4 weekly plans/महीना</b> (7-दिन, goal के हिसाब से)","Delivery: brief के <b>24 घंटे के अंदर</b>","Revisions: <b>हर item पर 1</b>"]],
+  ["पहला कदम","₹49",["<b>30 images/महीना</b> 1080×1350 पर","<b>12 reel scripts/महीना</b> (hook + scenes + caption)","<b>8 reel videos/महीना</b> 1080×1920 पर","<b>4 weekly plans/महीना</b> (7-दिन, goal के हिसाब से)","Delivery: brief के <b>24 घंटे के अंदर</b>","Revisions: <b>हर item पर 1</b>"]],
   ["Builder","₹199",["<b>60 images/महीना</b> 1080×1350 पर","<b>30 reel scripts/महीना</b>","<b>20 reel videos/महीना</b> 1080×1920 पर","<b>1 niche + competitor report/महीना</b>","<b>1 offer + pricing draft/महीना</b>, 20 DM/follow-up drafts","Delivery: <b>24 घंटे</b> · Revisions: <b>हर item पर 1</b>"]],
-  ["Growth","₹599",["<b>120 images/महीना</b> 1080×1350 पर","<b>60 reel scripts/महीना</b>","<b>40 reel videos/महीना</b> 1080×1920 पर","<b>30-दिन content calendar</b> + 4 weekly reports","Delivery: <b>12–24 घंटे</b>","Revisions: <b>हर item पर 2</b>"]],
-  ["Pro","₹999",["<b>200 images/महीना</b> 1080×1350 पर","<b>90 reel scripts/महीना</b>","<b>60 reel videos/महीना</b> 1080×1920 पर","Calendar + <b>1 strategy plan/महीना</b>","Delivery: <b>12–24 घंटे</b>, priority queue","Revisions: <b>हर item पर 3</b> · support जवाब <b>24 घंटे में</b>"]]],
+  ["Business चलाओ","₹599",["<b>120 images/महीना</b> 1080×1350 पर","<b>60 reel scripts/महीना</b>","<b>40 reel videos/महीना</b> 1080×1920 पर","<b>30-दिन content calendar</b> + 4 weekly reports","Delivery: <b>12–24 घंटे</b>","Revisions: <b>हर item पर 2</b>"]],
+  ["Empire बनाओ","₹999",["<b>200 images/महीना</b> 1080×1350 पर","<b>90 reel scripts/महीना</b>","<b>60 reel videos/महीना</b> 1080×1920 पर","Calendar + <b>1 strategy plan/महीना</b>","Delivery: <b>12–24 घंटे</b>, priority queue","Revisions: <b>हर item पर 3</b> · support जवाब <b>24 घंटे में</b>"]]],
  refundH:"Refund का वादा — लिखकर",
  refund:["<b>7-दिन window:</b> पहली खरीद, unused — पूरा refund, कोई सवाल नहीं।","<b>Delivery नहीं हुई?</b> तुम्हारे counts न दे पाए तो उस महीने का पूरा refund।","<b>कैसे माँगें:</b> <b>@nexus.a.anime</b> को Order ID + UTR DM करो — refund भुगतानकर्ता के UPI account में <b>5–7 business days</b> में वापस जाएगा।","<b>Cancel:</b> NEXUS Pay में auto-debit नहीं, बस renew मत करो। Paid महीना खत्म होने तक access रहेगा।"],
  supportH:"Support — ईमानदार Contact",
- support:["<b>अभी:</b> Instagram <b>@nexus.a.anime</b> पर DM करो — आज का असली, काम करता contact यही है।","<b>Payment support:</b> NEXUS Pay live है — पेमेंट के किसी सवाल पर Order ID + UTR DM करो। Dedicated support email + grievance contact यहाँ छपेगा; fake number नहीं छापेंगे।","<b>Launch पर जवाब:</b> working days में 24 घंटे के अंदर; Pro plan queue में सबसे पहले।","<b>कभी नहीं:</b> हम तुम्हारा OTP, UPI PIN या bank password कभी नहीं माँगेंगे। जो माँगे, वो हम नहीं हैं।"],
+ support:["<b>अभी:</b> Instagram <b>@nexus.a.anime</b> पर DM करो — आज का असली, काम करता contact यही है।","<b>Payment support:</b> NEXUS Pay live है — पेमेंट के किसी सवाल पर Order ID + UTR DM करो। Dedicated support email + grievance contact यहाँ छपेगा; fake number नहीं छापेंगे।","<b>Launch पर जवाब:</b> working days में 24 घंटे के अंदर; Empire बनाओ plan queue में सबसे पहले।","<b>कभी नहीं:</b> हम तुम्हारा OTP, UPI PIN या bank password कभी नहीं माँगेंगे। जो माँगे, वो हम नहीं हैं।"],
  faq:[
   ["मेरा पैसा waste तो नहीं होगा?","ये डर सही है — ज़्यादातर courses में होता है। इसलिए पहले pay मत करो। 4 free samples download करो, एक हफ़्ता free tools इस्तेमाल करो, फिर परखो। Founding 20 बिना card के ₹49 pack एक महीना free test करेंगे। बाद में pay करो तो: 7-दिन unused refund, और counts deliver न हों तो पूरा refund। तुम्हारा risk सीमित है; हमारी delivery गिनी हुई है।"],
-  ["AI quality खराब हुई तो?","Pay करने से पहले जाँचो — ऊपर वाला sample poster, script और plan असली standard quality है, designer का बनाया showcase नहीं। Paid plans resolution बढ़ाते हैं (1080×1350) और revisions देते हैं: Starter/Builder पर हर item पर 1, Growth पर 2, Pro पर 3। Revisions के बाद भी item काम का न हो तो वो तुम्हारे monthly total में नहीं गिना जाएगा।"],
+  ["AI quality खराब हुई तो?","Pay करने से पहले जाँचो — ऊपर वाला sample poster, script और plan असली standard quality है, designer का बनाया showcase नहीं। Paid plans resolution बढ़ाते हैं (1080×1350) और revisions देते हैं: पहला कदम/Builder पर हर item पर 1, Business चलाओ पर 2, Empire बनाओ पर 3। Revisions के बाद भी item काम का न हो तो वो तुम्हारे monthly total में नहीं गिना जाएगा।"],
   ["Cancel exactly कैसे होगा?","NEXUS Pay में auto-debit नहीं है, इसलिए कैंसल आसान है: अगले महीने renew मत करो। Paid महीना खत्म होने तक access रहेगा, फिर Free पर वापस — तुम्हारी files, plans और progress तुम्हारे रहेंगे। तुम्हारे पेमेंट के बिना दोबारा कभी कुछ नहीं कटेगा।"],
   ["पेमेंट कैसे करूँ? ये असली भी है?","Paid प्लान चुनो — NEXUS Pay checkout कुल साफ़ दिखाकर खुलता है। Pay with UPI दबाओ — app amount और नाम भरा हुआ खुलेगा, UTR या screenshot दो, मालिक manual जाँच के बाद चालू करेगा। PIN सिर्फ़ अपने UPI app में डालो — हम PIN या OTP कभी नहीं माँगते। यही ईमानदारी इसे असली बनाती है।"],
-  ["मैं पहले 20 में हूँ — join कैसे करूँ? Card लगेगा?","Founding access के लिए card कभी नहीं। जब server hosting के साथ login activate होगा, founding access उसी के साथ खुलेगा और ये page बताएगा; पहले 20 accounts को Starter एक महीना free मिलेगा। बदले में एक चीज़: ईमानदार feedback — क्या चला, क्या टूटा। महीने के बाद तुम ₹49 या Free चुनोगे; कुछ auto-charge नहीं होगा।"],
+  ["मैं पहले 20 में हूँ — join कैसे करूँ? Card लगेगा?","Founding access के लिए card कभी नहीं। जब server hosting के साथ login activate होगा, founding access उसी के साथ खुलेगा और ये page बताएगा; पहले 20 accounts को पहला कदम एक महीना free मिलेगा। बदले में एक चीज़: ईमानदार feedback — क्या चला, क्या टूटा। महीने के बाद तुम ₹49 या Free चुनोगे; कुछ auto-charge नहीं होगा।"],
   ["तुम एक ही इंसान हो। तुम रुक गए तो?","सही सवाल है। इसीलिए plans monthly हैं, कोई lock-in नहीं, download की files हमेशा तुम्हारी हैं, और undelivered counts पर refund है। तुम किसी साल भर के बंधन में कभी नहीं हो। Empire System कभी बंद हो तो paid users को undelivered अवधि का refund मिलेगा — ये ऊपर refund वादे में लिखा है।"]],
  scriptTxt:"SAMPLE REEL SCRIPT — Empire System (free sample)\nTopic: Zero se shuru clothing brand\n\n0-2s  HOOK (camera ki taraf): \"Zero rupaye se clothing brand shuru kiya. Day 1.\"\n2-5s  DIKHAO: haath me phone, screen par pehla design. Text: \"Design ready.\"\n5-9s  DIKHAO: print partner / sample piece. Text: \"Pehla sample order ho gaya.\"\n9-13s PROOF: screen par price ka hisaab. Text: \"Cost 350. Price 799.\"\n13-15s END: \"Day 2 kal. Build ko follow karo.\" (hook par loop)\n\nCaption: Zero se shuru, ek system ke saath. Day 1.\nPinned comment: Day 2 me kya dikhau — design ya pricing?\n\nPaid plans: mahine ke 12-90 aise scripts, tumhare topic par. Counts deliverables section me hain.",
  planTxt:"SAMPLE 7-DAY PLAN — Empire System (free sample)\nKiske liye: beginner, roz 2 ghante, ek skill\n\nDay 1: EK skill chuno. Apna 90-din goal kagaz par likho.\nDay 2: Apna pehla content banao aur post karo. Bura bhi chalega.\nDay 3: 10 logo ko message karo jinhe tumhari skill chahiye ho sakti hai. Bechna nahi, baat karni hai.\nDay 4: 3 competitors ko study karo. Unki price aur offer note karo.\nDay 5: Apna offer ek line me likho: kya, kiske liye, kitne me, kitne din me.\nDay 6: Content #2 post karo. Har comment aur DM ka jawab do.\nDay 7: Hafta review karo. Kya chala? 15 minute me agla hafta plan karo.\n\nPaid plans: ye plan har hafte, tumhare goal aur progress ke hisaab se."
@@ -5112,30 +5213,30 @@ hg:{
   ["Sample Reel Script","15-second reel script — hook, scenes, caption. Paid plans me AI tumhare liye yahi format likhta hai.","0–2s Hook: result pehle\n2–8s Kaam dikhao, 3 cuts\n13–15s End + hook par loop","Reel Script Download Karo","script"],
   ["Sample 7-Din Plan","Beginner ke liye ek hafte ke roz ke missions. Paid plans me ye har hafte, tumhare goal ke hisaab se milta hai.","Day 1: Ek skill chuno\nDay 2: Pehli post\nDay 3: 10 DMs …","7-Din Plan Download Karo","plan"]],
  foundingSpots:"Pehle 20 Users",foundingH:"Founding Offer: Pehle 20 Users Ko ₹49 Pack Free",
- foundingP:"Kisi se paisa lene se pehle mujhe asli feedback chahiye. <b>Pehle 20 users ko Starter (₹49 pack) ek mahina free milega</b> — neeche wale poore counts, koi card nahi, koi auto-charge nahi. Badle me: imaandaari se istemal karo aur batao kya toota, slow ya bekaar hai. Mahine ke baad faisla tumhara: <b>₹49/mahina</b> jaari rakho, ya Free par wapas aa jao. Tumhare chune bina kuch charge nahi hoga. NEXUS Pay live hai; founding access server hosting ke saath login activate hone par khulega, founding users sabse pehle — ye page saaf batayega, aur pehla rupya lene se pehle support contact chhapega.",
+ foundingP:"Kisi se paisa lene se pehle mujhe asli feedback chahiye. <b>Pehle 20 users ko Pehla Kadam (₹49 pack) ek mahina free milega</b> — neeche wale poore counts, koi card nahi, koi auto-charge nahi. Badle me: imaandaari se istemal karo aur batao kya toota, slow ya bekaar hai. Mahine ke baad faisla tumhara: <b>₹49/mahina</b> jaari rakho, ya Free par wapas aa jao. Tumhare chune bina kuch charge nahi hoga. NEXUS Pay live hai; founding access server hosting ke saath login activate hone par khulega, founding users sabse pehle — ye page saaf batayega, aur pehla rupya lene se pehle support contact chhapega.",
  statusH:"Imaandaar Status Board",statusLead:"Aaj kya live hai, kya ban raha hai, aur aage kya aayega — kram me. Founding feedback aane tak koi launch date ka vaada nahi; jhoothi date hi pehla jhooth hoti.",
  status:[
   ["● Abhi Live",["Free tools, quizzes, calculators, focus timer","NEXUS mini chat, asli downloads ke saath","Upar wale free samples (website, poster, script, plan)","6-business tour + 90-din roadmap","English / Hindi / Hinglish"]],
   ["◐ Ban Raha Hai",["Login — Mobile OTP, Google aur Apple (server hosting ke saath activate hoga)","Account ke andar order tracking","Higher-resolution AI delivery (₹49 counts)","Poora NEXUS AI chat connection (server hosting)","Account + saved progress","Dedicated support email / WhatsApp"]],
   ["○ Aage, Kram Me",["1. Founding 20 ka free feedback mahina","2. Founding users jo batayein, woh theek karna","3. Dedicated support email + grievance officer","4. Formal invoice + account me order tracking","5. Khaali slots me asli reviews"]]],
  deliverH:"Har Plan Ke Exact Deliverables",
- deliverLead:"Counts per month hain. Delivery time tab se shuru hota hai jab tum apna topic/brief bhejte ho. Revision matlab tumhare correction ke saath wahi item dobara — naya item nahi. Paid counts owner ke payment verify karne ke baad shuru honge; founding 20 pehle Starter counts free test karenge.",
+ deliverLead:"Counts per month hain. Delivery time tab se shuru hota hai jab tum apna topic/brief bhejte ho. Revision matlab tumhare correction ke saath wahi item dobara — naya item nahi. Paid counts owner ke payment verify karne ke baad shuru honge; founding 20 pehle Pehla Kadam counts free test karenge.",
  deliver:[
   ["Free","₹0",["<b>1 website file</b> + mini chat se poster/video downloads","Standard quality: poster <b>720×900</b>, video <b>540×960</b>","Templates, roadmap, roz mission list","Delivery: <b>turant</b>, isi page par","Revisions: file tum khud edit karte ho"]],
-  ["Starter","₹49",["<b>30 images/mahina</b> 1080×1350 par","<b>12 reel scripts/mahina</b> (hook + scenes + caption)","<b>8 reel videos/mahina</b> 1080×1920 par","<b>4 weekly plans/mahina</b> (7-din, goal ke hisaab se)","Delivery: brief ke <b>24 ghante ke andar</b>","Revisions: <b>har item par 1</b>"]],
+  ["Pehla Kadam","₹49",["<b>30 images/mahina</b> 1080×1350 par","<b>12 reel scripts/mahina</b> (hook + scenes + caption)","<b>8 reel videos/mahina</b> 1080×1920 par","<b>4 weekly plans/mahina</b> (7-din, goal ke hisaab se)","Delivery: brief ke <b>24 ghante ke andar</b>","Revisions: <b>har item par 1</b>"]],
   ["Builder","₹199",["<b>60 images/mahina</b> 1080×1350 par","<b>30 reel scripts/mahina</b>","<b>20 reel videos/mahina</b> 1080×1920 par","<b>1 niche + competitor report/mahina</b>","<b>1 offer + pricing draft/mahina</b>, 20 DM/follow-up drafts","Delivery: <b>24 ghante</b> · Revisions: <b>har item par 1</b>"]],
-  ["Growth","₹599",["<b>120 images/mahina</b> 1080×1350 par","<b>60 reel scripts/mahina</b>","<b>40 reel videos/mahina</b> 1080×1920 par","<b>30-din content calendar</b> + 4 weekly reports","Delivery: <b>12–24 ghante</b>","Revisions: <b>har item par 2</b>"]],
-  ["Pro","₹999",["<b>200 images/mahina</b> 1080×1350 par","<b>90 reel scripts/mahina</b>","<b>60 reel videos/mahina</b> 1080×1920 par","Calendar + <b>1 strategy plan/mahina</b>","Delivery: <b>12–24 ghante</b>, priority queue","Revisions: <b>har item par 3</b> · support jawab <b>24 ghante me</b>"]]],
+  ["Business Chalao","₹599",["<b>120 images/mahina</b> 1080×1350 par","<b>60 reel scripts/mahina</b>","<b>40 reel videos/mahina</b> 1080×1920 par","<b>30-din content calendar</b> + 4 weekly reports","Delivery: <b>12–24 ghante</b>","Revisions: <b>har item par 2</b>"]],
+  ["Empire Banao","₹999",["<b>200 images/mahina</b> 1080×1350 par","<b>90 reel scripts/mahina</b>","<b>60 reel videos/mahina</b> 1080×1920 par","Calendar + <b>1 strategy plan/mahina</b>","Delivery: <b>12–24 ghante</b>, priority queue","Revisions: <b>har item par 3</b> · support jawab <b>24 ghante me</b>"]]],
  refundH:"Refund Ka Vaada — Likhkar",
  refund:["<b>7-din window:</b> pehli kharid, unused — poora refund, koi sawaal nahi.","<b>Delivery nahi hui?</b> Tumhare counts na de paaye to us mahine ka poora refund.","<b>Kaise maangein:</b> <b>@nexus.a.anime</b> ko Order ID + UTR DM karo — refund payer ke UPI account me <b>5–7 business days</b> me wapas jayega.","<b>Cancel:</b> NEXUS Pay me auto-debit nahi, bas renew mat karo. Paid mahina khatm hone tak access rahega."],
  supportH:"Support — Imaandaar Contact",
- support:["<b>Abhi:</b> Instagram <b>@nexus.a.anime</b> par DM karo — aaj ka asli, kaam karta contact yahi hai.","<b>Payment support:</b> NEXUS Pay live hai — payment ke kisi sawaal par Order ID + UTR DM karo. Dedicated support email + grievance contact yahan chhapega; fake number nahi chhapenge.","<b>Launch par jawab:</b> working days me 24 ghante ke andar; Pro plan queue me sabse pehle.","<b>Kabhi nahi:</b> hum tumhara OTP, UPI PIN ya bank password kabhi nahi mangenge. Jo mange, woh hum nahi hain."],
+ support:["<b>Abhi:</b> Instagram <b>@nexus.a.anime</b> par DM karo — aaj ka asli, kaam karta contact yahi hai.","<b>Payment support:</b> NEXUS Pay live hai — payment ke kisi sawaal par Order ID + UTR DM karo. Dedicated support email + grievance contact yahan chhapega; fake number nahi chhapenge.","<b>Launch par jawab:</b> working days me 24 ghante ke andar; Empire Banao plan queue me sabse pehle.","<b>Kabhi nahi:</b> hum tumhara OTP, UPI PIN ya bank password kabhi nahi mangenge. Jo mange, woh hum nahi hain."],
  faq:[
   ["Mera paisa waste to nahi hoga?","Ye darr sahi hai — zyadaatar courses me hota hai. Isliye pehle pay mat karo. 4 free samples download karo, ek hafta free tools istemal karo, phir parkho. Founding 20 bina card ke ₹49 pack ek mahina free test karenge. Baad me pay karo to: 7-din unused refund, aur counts deliver na hon to poora refund. Tumhara risk seemit hai; hamari delivery gini hui hai."],
-  ["AI quality kharab hui to?","Pay karne se pehle check karo — upar wala sample poster, script aur plan asli standard quality hai, designer ka banaya showcase nahi. Paid plans resolution badhate hain (1080×1350) aur revisions dete hain: Starter/Builder par har item par 1, Growth par 2, Pro par 3. Revisions ke baad bhi item kaam ka na ho to woh tumhare monthly total me nahi gina jayega."],
+  ["AI quality kharab hui to?","Pay karne se pehle check karo — upar wala sample poster, script aur plan asli standard quality hai, designer ka banaya showcase nahi. Paid plans resolution badhate hain (1080×1350) aur revisions dete hain: Pehla Kadam/Builder par har item par 1, Business Chalao par 2, Empire Banao par 3. Revisions ke baad bhi item kaam ka na ho to woh tumhare monthly total me nahi gina jayega."],
   ["Cancel exactly kaise hoga?","NEXUS Pay me auto-debit nahi hai, isliye cancel aasan hai: agle mahine renew mat karo. Paid mahina khatm hone tak access rahega, phir Free par wapas — tumhari files, plans aur progress tumhare rahenge. Tumhare payment ke bina dobara kabhi kuch nahi katega."],
   ["Payment kaise karu? Ye asli bhi hai?","Paid plan choose karo — NEXUS Pay checkout total saaf dikhakar khulta hai. Pay with UPI dabao — app amount aur naam bhara hua khulega, UTR ya screenshot do, owner manual verify karke activate karega. PIN sirf apne UPI app me dalo — hum PIN ya OTP kabhi nahi maangte. Yahi imaandaari ise asli banati hai."],
-  ["Main pehle 20 me hu — join kaise karu? Card lagega?","Founding access ke liye card kabhi nahi. Jab server hosting ke saath login activate hoga, founding access usi ke saath khulega aur ye page batayega; pehle 20 accounts ko Starter ek mahina free milega. Badle me ek cheez: imaandaar feedback — kya chala, kya toota. Mahine ke baad tum ₹49 ya Free chunoge; kuch auto-charge nahi hoga."],
+  ["Main pehle 20 me hu — join kaise karu? Card lagega?","Founding access ke liye card kabhi nahi. Jab server hosting ke saath login activate hoga, founding access usi ke saath khulega aur ye page batayega; pehle 20 accounts ko Pehla Kadam ek mahina free milega. Badle me ek cheez: imaandaar feedback — kya chala, kya toota. Mahine ke baad tum ₹49 ya Free chunoge; kuch auto-charge nahi hoga."],
   ["Tum ek hi insaan ho. Tum ruk gaye to?","Sahi sawaal hai. Isiliye plans monthly hain, koi lock-in nahi, download ki files hamesha tumhari hain, aur undelivered counts par refund hai. Tum kisi saal bhar ke bandhan me kabhi nahi ho. Empire System kabhi band ho to paid users ko undelivered period ka refund milega — ye upar refund vaade me likha hai."]],
  scriptTxt:"SAMPLE REEL SCRIPT — Empire System (free sample)\nTopic: Zero se shuru clothing brand\n\n0-2s  HOOK (camera ki taraf): \"Zero rupaye se clothing brand shuru kiya. Day 1.\"\n2-5s  DIKHAO: haath me phone, screen par pehla design. Text: \"Design ready.\"\n5-9s  DIKHAO: print partner / sample piece. Text: \"Pehla sample order ho gaya.\"\n9-13s PROOF: screen par price ka hisaab. Text: \"Cost 350. Price 799.\"\n13-15s END: \"Day 2 kal. Build ko follow karo.\" (hook par loop)\n\nCaption: Zero se shuru, ek system ke saath. Day 1.\nPinned comment: Day 2 me kya dikhau — design ya pricing?\n\nPaid plans: mahine ke 12-90 aise scripts, tumhare topic par. Counts deliverables section me hain.",
  planTxt:"SAMPLE 7-DAY PLAN — Empire System (free sample)\nKiske liye: beginner, roz 2 ghante, ek skill\n\nDay 1: EK skill chuno. Apna 90-din goal kagaz par likho.\nDay 2: Apna pehla content banao aur post karo. Bura bhi chalega.\nDay 3: 10 logo ko message karo jinhe tumhari skill chahiye ho sakti hai. Bechna nahi, baat karni hai.\nDay 4: 3 competitors ko study karo. Unki price aur offer note karo.\nDay 5: Apna offer ek line me likho: kya, kiske liye, kitne me, kitne din me.\nDay 6: Content #2 post karo. Har comment aur DM ka jawab do.\nDay 7: Hafta review karo. Kya chala? 15 minute me agla hafta plan karo.\n\nPaid plans: ye plan har hafte, tumhare goal aur progress ke hisaab se."
@@ -5144,8 +5245,8 @@ function sampleDownload(key){
   var r=REAL[lang]||REAL.en;
   if(key==="website")genWebsite(lang==="en"?"Sample Clothing Brand":(lang==="hi"?"Sample Clothing Brand":"Sample Clothing Brand"));
   else if(key==="image")genImage(lang==="en"?"Your Brand Poster":"Your Brand Poster");
-  else if(key==="script")downloadBlob(new Blob([r.scriptTxt],{type:"text/plain"}),"sample-reel-script.txt");
-  else downloadBlob(new Blob([r.planTxt],{type:"text/plain"}),"sample-7-day-plan.txt");
+  else if(key==="script")downloadBlob(new Blob([r.scriptTxt+"\n\n— Made with NEXUS · Empire System (free sample)"],{type:"text/plain"}),"sample-reel-script.txt");
+  else downloadBlob(new Blob([r.planTxt+"\n\n— Made with NEXUS · Empire System (free sample)"],{type:"text/plain"}),"sample-7-day-plan.txt");
 }
 function renderReal(){
   var r=REAL[lang]||REAL.en;
@@ -5155,7 +5256,8 @@ function renderReal(){
     '<article class="real-card founder"><span class="chip live">'+r.founderChip+'</span><h3>'+r.founderH+'</h3>'+
      r.founderP.map(function(x){return "<p>"+x+"</p>"}).join("")+
      '<ul class="proof-list">'+r.proof.map(function(x){return "<li><span>"+x+"</span></li>"}).join("")+"</ul>"+
-     '<a class="btn btn-green" href="https://www.webtoons.com/en/canvas/the-broke-builder/list?title_no=1197227" target="_blank" rel="noopener">'+r.proofBtn+"</a></article>"+
+     '<a class="btn btn-green" href="https://www.webtoons.com/en/canvas/the-broke-builder/list?title_no=1197227" target="_blank" rel="noopener">'+r.proofBtn+"</a>"+
+     '<a class="btn btn-ghost" style="margin-left:10px" href="https://www.instagram.com/nexus.a.anime/" target="_blank" rel="noopener">'+advT().supportBtn+"</a></article>"+
     '<article class="real-card"><span class="chip live">'+r.samplesChip+'</span><h3>'+r.samplesH+'</h3><p>'+r.samplesP+'</p>'+
      '<div class="sample-grid">'+r.samples.map(function(x){
        return '<div class="sample"><h4>'+x[0]+"</h4><p>"+x[1]+"</p><pre>"+escHtml(x[2])+'</pre><button type="button" class="btn btn-ghost" data-sample="'+x[4]+'">'+x[3]+"</button></div>";
@@ -5171,7 +5273,7 @@ function renderReal(){
   $("#deliverWrap").innerHTML=
    '<div class="deliver"><h3>'+r.deliverH+'</h3><p class="dlead">'+r.deliverLead+"</p>"+
    '<div class="deliver-grid">'+r.deliver.map(function(d,i){
-     return '<article class="dcard'+(i===1?" hot":"")+'"><div class="dp">'+d[0]+'</div><div class="da">'+d[1]+"</div><ul>"+
+     return '<article class="dcard'+(i===4?" hot":"")+'"><div class="dp">'+d[0]+'</div><div class="da">'+d[1]+"</div><ul>"+
       d[2].map(function(x){return "<li><span>"+x+"</span></li>"}).join("")+"</ul></article>";
    }).join("")+"</div>"+
    '<div class="refund-strip">'+
@@ -5333,6 +5435,166 @@ function splitHeads(){
   });
 }
 
+/* ---- ADVANCED: reverse-engineered funnel layer (hero CTA, before/after,
+   real counters, free-vs-paid, objection FAQ, capture, sticky mobile CTA) ---- */
+var ADV={
+en:{heroMicro:"No signup needed · Works on your phone · Ready in 2 minutes",
+ heroTool:"★ Hero Free Tool — Free Website Maker · Start Here",
+ stickyTitle:"Build it free",stickySub:"No signup needed · 2 minutes",stickyBtn:"Run Free Tool →",
+ capturePh:"WhatsApp number or email (optional)",captureBtn:"Send Me Updates",
+ captureNote:"Optional — your free file downloads without this. Leave your WhatsApp/email and we will note it for launch updates via Instagram DM.",
+ captureToast:"Noted ✓ Opening Instagram — DM us this number/email so we can reach you",
+ captureInvalid:"Write a correct 10-digit WhatsApp number or an email — or skip it, free tools work without it",
+ dlCapture:"✅ <b>Your free file is ready.</b> It carries a small <b>Made with NEXUS</b> mark — paid plans remove it and unlock higher resolution.<br>Want launch updates? Leave your WhatsApp/email in the box above (optional), or DM <b>@nexus.a.anime</b>.",
+ baEyebrow:"Before / After · The Honest Difference",
+ baH2:'Without A System,<br><span class="gold">Or With Empire?</span>',
+ baNoH:"✕ You Without A System",baYesH:"✓ You With Empire System",
+ baNo:["Kept thinking, never started","100 saved videos, zero plan","No idea where to put money or time","Alone, confused, giving up in a week"],
+ baYes:["<b>Today one clear task</b> — Day 1 mission list","Roadmap + tools <b>in one place</b>","Start from <b>₹49</b>, big spend later — only if it works","A guider with you: <b>goal → roadmap → execute</b>"],
+ counters:[["12","free tools, all working"],["6","business roadmaps"],["90","day plan, phase by phase"],["3","languages — EN · हिंदी · Hinglish"]],
+ cmpH:'Free vs Paid.<br><span class="g">In One Line.</span>',
+ cmpLine:"<b>Free is for learning. Paid is for being ready.</b> Free stays free forever — paid only buys speed and sharper files.",
+ cmpHead:["","Free · ₹0","Paid · from ₹49"],
+ cmpRows:[["Website, images, videos","Standard quality, with a Made with NEXUS mark","Higher resolution, <b>no mark</b>"],
+  ["Plan, scripts, research","You fill and write yourself","<b>AI does it</b> — you check and upload"],
+  ["Daily missions","Mission list, you tick daily","AI prepares daily tasks for you"],
+  ["Automation","Templates you run yourself","AI automation runs the repeat work"],
+  ["Income guarantee",'<span class="dash">— none</span>','<span class="dash">— none, in any plan</span>']],
+ faqAdv:[["Why charge ₹49 if free tools exist?","Because free tools cost time to run and build, and paid users keep them alive. Free is genuinely useful and stays free. ₹49 is only for speed: higher resolution, no Made with NEXUS mark, and AI doing the filling and writing. If free is enough for you, stay free — no pressure."],
+  ["Will it work on my phone? No laptop.","Yes. This whole system is built phone-first — the free tools, mini chat downloads, roadmap and UPI payment all work on a phone. The founder built it from a phone too."],
+  ["My English is weak. Can I still use it?","Yes — switch the language at the top: English, हिंदी or Hinglish. Plans, tools and the guider all speak your language. Business does not need perfect English; it needs a clear offer and daily work."],
+  ["How do I know this is not a scam?","Check before paying: download the free samples, read exact deliverables per plan, see the honest status board and founder section. Payment is by UPI inside your own app — this website never asks for your PIN or OTP. No income is guaranteed, no fake reviews are shown, and refund rules are written in Terms. Anyone promising guaranteed money is the scam — we promise a system and work."]],
+ supportText:"<b>Still have a question?</b> Message us on Instagram — a real person replies, not a bot.",
+ supportBtn:"DM @nexus.a.anime →",footSupport:"Support — DM @nexus.a.anime",
+ wm:"Made with NEXUS · Empire System — paid plan removes this mark"},
+hi:{heroMicro:"Signup नहीं चाहिए · Phone पर चलता है · 2 minute में ready",
+ heroTool:"★ Hero Free Tool — Free Website Maker · यहीं से शुरू करो",
+ stickyTitle:"Free में बनाओ",stickySub:"Signup नहीं चाहिए · 2 minute",stickyBtn:"Free Tool चलाओ →",
+ capturePh:"WhatsApp number या email (optional)",captureBtn:"Updates भेजो",
+ captureNote:"Optional है — free file इसके बिना भी download होगी। WhatsApp/email छोड़ दो, launch updates Instagram DM से भेजेंगे।",
+ captureToast:"Note हो गया ✓ Instagram खुल रहा है — यही number/email DM कर दो ताकि हम पहुँच सकें",
+ captureInvalid:"सही 10-अंक WhatsApp number या email लिखो — या छोड़ दो, free tools इसके बिना भी चलते हैं",
+ dlCapture:"✅ <b>तुम्हारी free file ready है।</b> उस पर छोटा <b>Made with NEXUS</b> mark है — paid plan में हट जाता है और higher resolution मिलता है।<br>Launch updates चाहिए? ऊपर box में WhatsApp/email छोड़ दो (optional), या <b>@nexus.a.anime</b> को DM करो।",
+ baEyebrow:"Before / After · असली फर्क",
+ baH2:'बिना System के,<br><span class="gold">या Empire के साथ?</span>',
+ baNoH:"✕ बिना System के तुम",baYesH:"✓ Empire System के साथ तुम",
+ baNo:["सोचते रह गए, शुरू नहीं हुआ","100 saved video, plan zero","पैसा और समय कहाँ लगाऊँ, समझ नहीं","अकेले, confused, हफ़्ते में हार मान ली"],
+ baYes:["<b>आज का एक काम clear</b> — Day 1 mission list","Roadmap + tools <b>एक जगह</b>","<b>₹49</b> से शुरुआत, बड़ा खर्चा बाद में — काम करे तभी","Guider साथ में: <b>goal → roadmap → execute</b>"],
+ counters:[["12","free tools, सब चलते हैं"],["6","business roadmap"],["90","दिन का plan, phase by phase"],["3","भाषाएँ — EN · हिंदी · Hinglish"]],
+ cmpH:'Free vs Paid।<br><span class="g">एक Line में।</span>',
+ cmpLine:"<b>Free सीखने के लिए है। Paid ready होने के लिए।</b> Free हमेशा free रहेगा — paid सिर्फ़ speed और sharp files देता है।",
+ cmpHead:["","Free · ₹0","Paid · ₹49 से"],
+ cmpRows:[["वेबसाइट, इमेज, वीडियो","Standard quality, Made with NEXUS mark के साथ","Higher resolution, <b>mark नहीं</b>"],
+  ["प्लान, स्क्रिप्ट, research","भरना-लिखना तुम्हारा","<b>AI करेगा</b> — तुम check करके upload करो"],
+  ["रोज़ के mission","Mission list, रोज़ tick तुम करो","AI रोज़ के tasks तैयार करेगा"],
+  ["Automation","Templates तुम खुद चलाओ","AI automation दोहराया काम चलाएगा"],
+  ["आय की गारंटी",'<span class="dash">— कोई नहीं</span>','<span class="dash">— किसी plan में नहीं</span>']],
+ faqAdv:[["Free tools हैं तो ₹49 क्यों लेते हो?","क्योंकि free tools चलाने और बनाने में समय लगता है, और paid users ही उन्हें ज़िंदा रखते हैं। Free सच में काम का है और free ही रहेगा। ₹49 सिर्फ़ speed के लिए है: higher resolution, Made with NEXUS mark नहीं, और भरना-लिखना AI करेगा। Free काफ़ी है तो free रहो — कोई दबाव नहीं।"],
+  ["Phone पर चलेगा? Laptop नहीं है।","हाँ। पूरा system phone-first बना है — free tools, mini chat downloads, roadmap और UPI पेमेंट सब phone पर चलते हैं। Founder ने भी phone से ही बनाया है।"],
+  ["मेरी English कमज़ोर है। फिर भी चलेगा?","हाँ — ऊपर भाषा बदलो: English, हिंदी या Hinglish। Plans, tools और guider सब तुम्हारी भाषा में हैं। Business को perfect English नहीं चाहिए; साफ़ offer और रोज़ का काम चाहिए।"],
+  ["कैसे पता ये scam नहीं है?","Pay करने से पहले जाँचो: free samples download करो, हर plan के exact deliverables पढ़ो, honest status board और founder section देखो। पेमेंट तुम्हारे अपने UPI app में होता है — ये website PIN या OTP कभी नहीं माँगती। आय की गारंटी नहीं, fake review नहीं, refund rules Terms में लिखे हैं। Guaranteed पैसे का वादा करने वाला ही scam है — हम system और काम का वादा करते हैं।"]],
+ supportText:"<b>फिर भी सवाल है?</b> Instagram पर message करो — असली इंसान जवाब देगा, bot नहीं।",
+ supportBtn:"DM @nexus.a.anime →",footSupport:"Support — DM @nexus.a.anime",
+ wm:"Made with NEXUS · Empire System — paid plan में ये mark हट जाता है"},
+hg:{heroMicro:"Signup nahi chahiye · Phone par chalta hai · 2 minute me ready",
+ heroTool:"★ Hero Free Tool — Free Website Maker · Yahi Se Shuru Karo",
+ stickyTitle:"Free me banao",stickySub:"Signup nahi chahiye · 2 minute",stickyBtn:"Free Tool Chalao →",
+ capturePh:"WhatsApp number ya email (optional)",captureBtn:"Updates Bhejo",
+ captureNote:"Optional hai — free file iske bina bhi download hogi. WhatsApp/email chhod do, launch updates Instagram DM se bhejenge.",
+ captureToast:"Note ho gaya ✓ Instagram khul raha hai — yahi number/email DM kar do taaki hum pahunch sakein",
+ captureInvalid:"Sahi 10-digit WhatsApp number ya email likho — ya chhod do, free tools iske bina bhi chalte hain",
+ dlCapture:"✅ <b>Tumhari free file ready hai.</b> Us par chhota <b>Made with NEXUS</b> mark hai — paid plan me hat jata hai aur higher resolution milta hai.<br>Launch updates chahiye? Upar box me WhatsApp/email chhod do (optional), ya <b>@nexus.a.anime</b> ko DM karo.",
+ baEyebrow:"Before / After · Asli Fark",
+ baH2:'Bina System Ke,<br><span class="gold">Ya Empire Ke Saath?</span>',
+ baNoH:"✕ Bina System Ke Tum",baYesH:"✓ Empire System Ke Saath Tum",
+ baNo:["Sochte reh gaye, shuru nahi hua","100 saved video, plan zero","Paisa aur time kahan lagau, samajh nahi","Akele, confused, hafte me haar maan li"],
+ baYes:["<b>Aaj ka ek kaam clear</b> — Day 1 mission list","Roadmap + tools <b>ek jagah</b>","<b>₹49</b> se shuruaat, bada kharcha baad me — kaam kare tabhi","Guider saath me: <b>goal → roadmap → execute</b>"],
+ counters:[["12","free tools, sab chalte hain"],["6","business roadmap"],["90","din ka plan, phase by phase"],["3","languages — EN · हिंदी · Hinglish"]],
+ cmpH:'Free vs Paid.<br><span class="g">Ek Line Me.</span>',
+ cmpLine:"<b>Free seekhne ke liye hai. Paid ready hone ke liye.</b> Free hamesha free rahega — paid sirf speed aur sharp files deta hai.",
+ cmpHead:["","Free · ₹0","Paid · ₹49 se"],
+ cmpRows:[["Website, images, videos","Standard quality, Made with NEXUS mark ke saath","Higher resolution, <b>mark nahi</b>"],
+  ["Plan, scripts, research","Bharna-likhna tumhara","<b>AI karega</b> — tum check karke upload karo"],
+  ["Roz ke mission","Mission list, roz tick tum karo","AI roz ke tasks ready karega"],
+  ["Automation","Templates tum khud chalao","AI automation dohraaya kaam chalayega"],
+  ["Income guarantee",'<span class="dash">— koi nahi</span>','<span class="dash">— kisi plan me nahi</span>']],
+ faqAdv:[["Free tools hain to ₹49 kyun lete ho?","Kyunki free tools chalane aur banane me time lagta hai, aur paid users hi unhe zinda rakhte hain. Free sach me kaam ka hai aur free hi rahega. ₹49 sirf speed ke liye hai: higher resolution, Made with NEXUS mark nahi, aur bharna-likhna AI karega. Free kaafi hai to free raho — koi dabav nahi."],
+  ["Phone par chalega? Laptop nahi hai.","Ha. Poora system phone-first bana hai — free tools, mini chat downloads, roadmap aur UPI payment sab phone par chalte hain. Founder ne bhi phone se hi banaya hai."],
+  ["Meri English kamzor hai. Phir bhi chalega?","Ha — upar language badlo: English, हिंदी ya Hinglish. Plans, tools aur guider sab tumhari language me hain. Business ko perfect English nahi chahiye; saaf offer aur roz ka kaam chahiye."],
+  ["Kaise pata ye scam nahi hai?","Pay karne se pehle check karo: free samples download karo, har plan ke exact deliverables padho, honest status board aur founder section dekho. Payment tumhare apne UPI app me hota hai — ye website PIN ya OTP kabhi nahi mangti. Income guarantee nahi, fake review nahi, refund rules Terms me likhe hain. Guaranteed paise ka vaada karne wala hi scam hai — hum system aur kaam ka vaada karte hain."]],
+ supportText:"<b>Phir bhi sawaal hai?</b> Instagram par message karo — asli insaan jawab dega, bot nahi.",
+ supportBtn:"DM @nexus.a.anime →",footSupport:"Support — DM @nexus.a.anime",
+ wm:"Made with NEXUS · Empire System — paid plan me ye mark hat jata hai"}
+};
+function advT(){return ADV[lang]||ADV.en}
+function renderAdv(){
+  var a=advT();
+  $("#heroMicro").textContent=a.heroMicro;
+  $("#heroToolTag").textContent=a.heroTool;
+  $("#stickyTitle").textContent=a.stickyTitle;
+  $("#stickySub").textContent=a.stickySub;
+  $("#stickyBtn").textContent=a.stickyBtn;
+  $("#captureInput").setAttribute("placeholder",a.capturePh);
+  $("#captureBtn").textContent=a.captureBtn;
+  $("#captureNote").textContent=a.captureNote;
+  $("#counterStrip").innerHTML=a.counters.map(function(c){
+    return '<div><div class="cn">'+c[0]+'</div><div class="cl">'+c[1]+"</div></div>"}).join("");
+  $("#baEyebrow").textContent=a.baEyebrow;
+  $("#baH2").innerHTML=a.baH2;
+  $("#baGrid").innerHTML=
+    '<article class="ba-card no"><h3>'+a.baNoH+"</h3><ul>"+
+    a.baNo.map(function(x){return '<li><span class="bx">✕</span><span>'+x+"</span></li>"}).join("")+"</ul></article>"+
+    '<article class="ba-card yes"><h3>'+a.baYesH+"</h3><ul>"+
+    a.baYes.map(function(x){return '<li><span class="bx">✓</span><span>'+x+"</span></li>"}).join("")+"</ul></article>";
+  $("#compareWrap").innerHTML="<h3>"+a.cmpH+'</h3><p class="cline">'+a.cmpLine+"</p>"+
+    '<table class="fv-table"><thead><tr>'+a.cmpHead.map(function(h){return "<th>"+h+"</th>"}).join("")+"</tr></thead><tbody>"+
+    a.cmpRows.map(function(r){return "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+r[2]+"</td></tr>"}).join("")+
+    "</tbody></table>";
+  $("#faqAdv").innerHTML=a.faqAdv.map(function(x){
+    return "<details><summary>"+x[0]+"</summary><p>"+x[1]+"</p></details>"}).join("");
+  $("#supportText").innerHTML=a.supportText;
+  $("#supportBtn").textContent=a.supportBtn;
+  var fs=$("#footSupport");if(fs)fs.textContent=a.footSupport;
+  $$(".tool-out").forEach(function(el){el.setAttribute("data-wm",a.wm)});
+}
+/* optional capture: never blocks the free result; hands off to Instagram DM */
+$("#captureForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=$("#captureInput").value.trim(),a=advT();
+  var ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||/^[6-9]\d{9}$/.test(v.replace(/[\s-]/g,"").replace(/^\+91/,""));
+  if(!ok){toast(a.captureInvalid);return}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).catch(function(){});
+  toast(a.captureToast);
+  window.open("https://www.instagram.com/nexus.a.anime/","_blank","noopener");
+});
+/* mobile sticky CTA: after scroll, hidden while any sheet/consent is open */
+(function(){
+  var bar=$("#stickyCta"),tick=false;
+  function anyOpen(){
+    return ["#payOverlay","#loginOverlay","#termsOverlay","#exploreOverlay","#dashOverlay","#aiDrawer"].some(function(sel){
+      var el=$(sel);return el&&el.classList.contains("open")})||$("#consent").classList.contains("show");
+  }
+  function update(){
+    var show=window.innerWidth<=760&&window.scrollY>520&&!anyOpen();
+    bar.classList.toggle("show",show);
+    document.body.classList.toggle("sticky-on",show);
+  }
+  window.addEventListener("scroll",function(){
+    if(tick)return;tick=true;
+    requestAnimationFrame(function(){update();tick=false});
+  },{passive:true});
+  window.addEventListener("resize",update);
+  if("MutationObserver" in window){
+    var mo=new MutationObserver(update);
+    ["#payOverlay","#loginOverlay","#termsOverlay","#exploreOverlay","#dashOverlay","#aiDrawer","#consent"].forEach(function(sel){
+      var el=$(sel);if(el)mo.observe(el,{attributes:true,attributeFilter:["class"]})});
+  }
+  $("#stickyBtn").addEventListener("click",function(){
+    setTimeout(function(){$("#chatInput").focus({preventScroll:true})},reduced?60:650);
+  });
+  update();
+})();
+
 /* ---- language switching ---- */
 function setLang(next){
   lang=T[next]?next:"en";
@@ -5363,7 +5625,7 @@ function setLang(next){
   if($("#loginOverlay").classList.contains("open"))renderLogin();
   if($("#dashOverlay").classList.contains("open"))renderDash();
   if($("#exploreOverlay").classList.contains("open"))renderExplore();
-  renderCompany();
+  renderCompany();renderAdv();
   if(planBuilt)$("#planOut").textContent=buildPlanText();
 }
 $$(".lang-switch button").forEach(function(b){
