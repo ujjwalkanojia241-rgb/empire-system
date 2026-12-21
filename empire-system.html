@@ -150,6 +150,24 @@ h1 .gold{color:var(--gold);text-shadow:0 0 42px rgba(255,201,77,.45)}
 .google-strip .ex-tx small{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
 .google-strip .ex-arrow{margin-left:auto;font-size:1.4rem;font-weight:900;color:#2bff88}
 #googlemini{scroll-margin-top:84px}
+/* GOOGLE SYSTEM (done-for-you) */
+.gsys-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:26px}
+.gsys-step{border:1px solid rgba(43,255,136,.35);background:linear-gradient(160deg,rgba(43,255,136,.08),rgba(255,201,77,.04));border-radius:18px;padding:18px}
+.gsys-step b{display:block;font-size:1rem}.gsys-step p{color:var(--muted);margin-top:6px;font-size:.92rem}
+.gsys-form{margin-top:22px;border:1px solid var(--line2);background:var(--panel);border-radius:22px;padding:22px}
+.gsys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.gsys-field label{display:block;font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.gsys-field input,.gsys-field select{width:100%;background:#060d08;border:1px solid var(--line2);border-radius:13px;color:var(--ink);padding:13px 15px;font-family:inherit;font-size:1rem;outline:none}
+.gsys-field input:focus,.gsys-field select:focus{border-color:var(--green)}
+.gsys-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;align-items:center}
+.gsys-pack{margin-top:22px;display:grid;gap:14px}
+.gsys-block{border:1px solid var(--line2);background:rgba(255,255,255,.02);border-radius:18px;padding:18px}
+.gsys-block h3{font-size:1rem;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gsys-block pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;color:var(--muted);font-size:.95rem;line-height:1.55}
+.gsys-copy{flex:none;border:1px solid rgba(43,255,136,.5);background:transparent;color:var(--green);border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer;font-family:inherit}
+.gsys-honest{margin-top:18px;border:1px solid rgba(255,201,77,.45);border-radius:18px;padding:16px 18px;color:var(--muted);font-size:.93rem;line-height:1.6}
+.gsys-price{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
+
 #exploreOverlay{position:fixed;inset:0;z-index:355;background:rgba(2,5,14,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:none;align-items:flex-end;justify-content:center}
 #exploreOverlay.open{display:flex}
 @media(min-width:760px){#exploreOverlay{align-items:center;padding:26px}}
@@ -1251,7 +1269,7 @@ h2.in .w{opacity:1;transform:none}
     </button>
     <a class="google-strip" href="#googlemini">
       <span class="ex-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg></span>
-      <span class="ex-tx"><b data-t="gmBtn">Show Up On Google — Free</b><small data-t="gmBtnSub">Free listing guide for your shop · no ad spend to start</small></span>
+      <span class="ex-tx"><b data-t="gmBtn">Show Up On Google — Free</b><small data-t="gmBtnSub">We do it for you · free listing pack in 2 minutes</small></span>
       <span class="ex-arrow" aria-hidden="true">→</span>
     </a>
     <div class="hero-grid">
@@ -1421,7 +1439,7 @@ h2.in .w{opacity:1;transform:none}
   </div>
 </section>
 
-<!-- GOOGLE MINI (local search, free listing) -->
+<!-- GOOGLE SYSTEM (done-for-you local search) -->
 <section id="googlemini" style="padding:44px 0">
   <div class="wrap">
     <div class="reveal">
@@ -1429,12 +1447,34 @@ h2.in .w{opacity:1;transform:none}
       <h2 data-t="gmH2" style="font-size:clamp(1.6rem,4vw,2.4rem)">Show Up On Google.<br><span class="g">Without Ad Spend.</span></h2>
       <p class="lead" data-t="gmLead">People search Google and Maps before they visit a shop. A free Google Business Profile puts your name, timing, photos and reviews in front of them — no ad budget needed to start.</p>
     </div>
-    <div class="ba-grid reveal" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:28px">
-      <div class="ba-card" style="padding:20px"><b data-t="gm1t">1 · Claim Your Free Listing</b><p data-t="gm1" style="color:var(--muted);margin-top:8px">Create your Google Business Profile with the exact shop name, category, address and timing.</p></div>
-      <div class="ba-card" style="padding:20px"><b data-t="gm2t">2 · Complete Every Detail</b><p data-t="gm2" style="color:var(--muted);margin-top:8px">Real photos, services, price hints and the words customers actually search — complete profiles get seen more.</p></div>
-      <div class="ba-card" style="padding:20px"><b data-t="gm3t">3 · Earn Real Reviews</b><p data-t="gm3" style="color:var(--muted);margin-top:8px">Ask happy customers for a review. Never buy or fake them — real reviews build trust and ranking.</p></div>
-      <div class="ba-card" style="padding:20px"><b data-t="gm4t">4 · Reply To Every Review</b><p data-t="gm4" style="color:var(--muted);margin-top:8px">A short, polite reply to each review shows the shop is alive. NEXUS AI can draft replies; you approve.</p></div>
+    <div class="gsys-steps reveal">
+      <div class="gsys-step"><b data-t="gmS1t">Step 1 · Fill your details</b><p data-t="gmS1">Shop name, category, city, phone, timing and services — 2 minutes, right here.</p></div>
+      <div class="gsys-step"><b data-t="gmS2t">Step 2 · We make your listing pack</b><p data-t="gmS2">Description, categories, keywords, posts, review messages and checklists — ready to copy-paste.</p></div>
+      <div class="gsys-step"><b data-t="gmS3t">Step 3 · You only verify</b><p data-t="gmS3">Paste the pack into your free Google profile and complete Google's own verification.</p></div>
     </div>
+    <form class="gsys-form reveal" id="gsysForm">
+      <div class="gsys-grid">
+        <div class="gsys-field"><label data-t="gmFName">Shop / business name</label><input id="gsName" type="text" required maxlength="80" placeholder="Sharma Kirana Store"></div>
+        <div class="gsys-field"><label data-t="gmFCat">Category</label><select id="gsCat">
+          <option value="kirana">Kirana / Grocery</option><option value="salon">Salon / Beauty</option><option value="coaching">Coaching / Classes</option><option value="clinic">Clinic / Doctor</option><option value="restaurant">Restaurant / Dhaba</option><option value="repair">Repair / Service</option><option value="clothing">Clothing / Fashion</option><option value="other">Other</option>
+        </select></div>
+        <div class="gsys-field"><label data-t="gmFCity">City / area</label><input id="gsCity" type="text" required maxlength="60" placeholder="Indore, Vijay Nagar"></div>
+        <div class="gsys-field"><label data-t="gmFPhone">Phone / WhatsApp</label><input id="gsPhone" type="tel" maxlength="15" placeholder="98XXXXXXXX"></div>
+        <div class="gsys-field"><label data-t="gmFTime">Timing</label><input id="gsTime" type="text" maxlength="60" placeholder="9 AM – 9 PM, all days"></div>
+        <div class="gsys-field"><label data-t="gmFServ">Services (comma list)</label><input id="gsServ" type="text" maxlength="200" placeholder="atta, dal, home delivery"></div>
+      </div>
+      <div class="gsys-actions">
+        <button type="submit" class="btn btn-green" data-t="gmMake">Make My Free Listing Pack →</button>
+        <button type="button" class="btn" id="gsDownload" data-t="gmDown" hidden>Download Pack (.txt)</button>
+      </div>
+    </form>
+    <div class="gsys-pack" id="gsPack" hidden></div>
+    <div class="gsys-price reveal">
+      <div class="ba-card" style="padding:20px"><b data-t="gmFreeT">Free · Do it yourself</b><p data-t="gmFree" style="color:var(--muted);margin-top:8px">Make the pack here free and paste it yourself — manual, basic speed.</p></div>
+      <div class="ba-card yes" style="padding:20px"><b data-t="gmPaidT">₹49 Full Speed · We do it for you</b><p data-t="gmPaid" style="color:var(--muted);margin-top:8px">We prepare your full listing pack ready-made — you only verify. See plans below.</p><p style="margin-top:12px"><a class="btn btn-green" href="#plans" data-t="gmPlans">See ₹49 Plan →</a></p></div>
+      <div class="ba-card" style="padding:20px"><b data-t="gmDmT">Done-for-you on DM</b><p data-t="gmDm" style="color:var(--muted);margin-top:8px">Comment or DM “GOOGLE” to @nexus.a.anime and we will start your listing work.</p><p style="margin-top:12px"><a class="btn" href="https://www.instagram.com/nexus.a.anime/" target="_blank" rel="noopener" data-t="gmDmBtn">DM “GOOGLE” →</a></p></div>
+    </div>
+    <div class="gsys-honest reveal" data-t="gmHonest">Honest limits: Google verification (video / postcard / phone) only the owner can complete — nobody can do that for you. We never buy or fake reviews. Listing is free; customers and ranking are not guaranteed.</div>
     <p class="lead reveal" data-t="gmNote" style="font-size:.95rem">Honest note: the listing is free, but customers are not guaranteed. It works best for local shops and services people search nearby.</p>
   </div>
 </section>
@@ -1887,7 +1927,7 @@ T.en={
  heroAlt:"A young builder standing on a rooftop at night, looking over his glowing city empire from his phone",
  s:{
   navTruth:"Truth",navSystem:"System",navRoadmap:"90 Days",exploreNav:"Explore",navDemo:"Demo",navTools:"Free Tools",navPlans:"Plans",navFaq:"FAQ",navLogin:"Login",navCta:"Start Free",
-  heroTag:"Free Plan First · 12 Tools · Website Maker",gmEyebrow:"Free Local Search",gmH2:"Show Up On Google.<br><span class=\"g\">Without Ad Spend.</span>",gmLead:"People search Google and Maps before they visit a shop. A free Google Business Profile puts your name, timing, photos and reviews in front of them — no ad budget needed to start.",gm1t:"1 · Claim Your Free Listing",gm1:"Create your Google Business Profile with the exact shop name, category, address and timing.",gm2t:"2 · Complete Every Detail",gm2:"Real photos, services, price hints and the words customers actually search — complete profiles get seen more.",gm3t:"3 · Earn Real Reviews",gm3:"Ask happy customers for a review. Never buy or fake them — real reviews build trust and ranking.",gm4t:"4 · Reply To Every Review",gm4:"A short, polite reply to each review shows the shop is alive. NEXUS AI can draft replies; you approve.",gmNote:"Honest note: the listing is free, but customers are not guaranteed. It works best for local shops and services people search nearby.",gmBtn:"Show Up On Google — Free",gmBtnSub:"Free listing guide for your shop · no ad spend to start",exploreTitle:"Explore Empire System",exploreSub:"All sections · 12 free tools · 6 businesses · plans — tap to explore",
+  heroTag:"Free Plan First · 12 Tools · Website Maker",gmEyebrow:"Free Local Search",gmH2:"Show Up On Google.<br><span class=\"g\">Without Ad Spend.</span>",gmLead:"People search Google and Maps before they visit a shop. A free Google Business Profile puts your name, timing, photos and reviews in front of them — no ad budget needed to start.",gm1t:"1 · Claim Your Free Listing",gm1:"Create your Google Business Profile with the exact shop name, category, address and timing.",gm2t:"2 · Complete Every Detail",gm2:"Real photos, services, price hints and the words customers actually search — complete profiles get seen more.",gm3t:"3 · Earn Real Reviews",gm3:"Ask happy customers for a review. Never buy or fake them — real reviews build trust and ranking.",gm4t:"4 · Reply To Every Review",gm4:"A short, polite reply to each review shows the shop is alive. NEXUS AI can draft replies; you approve.",gmNote:"Honest note: the listing is free, but customers are not guaranteed. It works best for local shops and services people search nearby.",gmBtn:"Show Up On Google — Free",gmBtnSub:"We do it for you · free listing pack in 2 minutes",gmS1t:"Step 1 · Fill your details",gmS1:"Shop name, category, city, phone, timing and services — 2 minutes, right here.",gmS2t:"Step 2 · We make your listing pack",gmS2:"Description, categories, keywords, posts, review messages and checklists — ready to copy-paste.",gmS3t:"Step 3 · You only verify",gmS3:"Paste the pack into your free Google profile and complete Google's own verification.",gmFName:"Shop / business name",gmFCat:"Category",gmFCity:"City / area",gmFPhone:"Phone / WhatsApp",gmFTime:"Timing",gmFServ:"Services (comma list)",gmMake:"Make My Free Listing Pack →",gmDown:"Download Pack (.txt)",gmFreeT:"Free · Do it yourself",gmFree:"Make the pack here free and paste it yourself — manual, basic speed.",gmPaidT:"₹49 Full Speed · We do it for you",gmPaid:"We prepare your full listing pack ready-made — you only verify. See plans below.",gmPlans:"See ₹49 Plan →",gmDmT:"Done-for-you on DM",gmDm:"Comment or DM “GOOGLE” to @nexus.a.anime and we will start your listing work.",gmDmBtn:"DM “GOOGLE” →",gmHonest:"Honest limits: Google verification (video / postcard / phone) only the owner can complete — nobody can do that for you. We never buy or fake reviews. Listing is free; customers and ranking are not guaranteed.",exploreTitle:"Explore Empire System",exploreSub:"All sections · 12 free tools · 6 businesses · plans — tap to explore",
   heroH1:'<span class="line l1"><span>Free Plan <span class="g">First.</span></span></span><span class="line l2"><span>12 Tools + Roadmap.</span></span><span class="line l3"><span>Full Speed? <span class="gold">₹49.</span></span></span>',
   heroSub:"<b>Free plan first:</b> <b>12 free tools</b>, free <b>website maker</b>, <b>6-business roadmap</b> — you do the work, basic speed. Want everything at <b>full speed</b>? <b>₹49</b> — AI does the work, you only upload/post, higher resolution.",
   heroCta1:"Build It Free →",heroCta2:"See Plans", heroNote:"// free plan first — manual, basic speed · full speed ₹49 — AI does the work, higher resolution · no income guarantee",
@@ -2375,7 +2415,7 @@ T.hi={
  heroAlt:"एक युवा बिल्डर रात को छत पर खड़ा फोन से अपने चमकते हुए शहर-एम्पायर को देख रहा है",
  s:{
   navTruth:"सच",navSystem:"सिस्टम",navRoadmap:"90 दिन",exploreNav:"Explore",navDemo:"Demo",navTools:"Free Tools",navPlans:"प्लान",navFaq:"सवाल",navLogin:"Login",navCta:"Free शुरू करो",
-  heroTag:"Free Plan पहले · 12 Tools · Website Maker",gmEyebrow:"Free Local Search",gmH2:"Google पर दिखो।<br><span class=\"g\">बिना Ad खर्च के।</span>",gmLead:"लोग दुकान जाने से पहले Google और Maps पर खोजते हैं। Free Google Business Profile तुम्हारा नाम, समय, photo और review उनके सामने रखता है — शुरुआत के लिए ad budget नहीं चाहिए।",gm1t:"1 · Free Listing बनाओ",gm1:"सही दुकान नाम, category, पता और समय के साथ Google Business Profile बनाओ।",gm2t:"2 · हर Detail पूरी करो",gm2:"असली photo, services, price का अंदाज़ा और वही शब्द जो customer खोजता है — पूरा profile ज़्यादा दिखता है।",gm3t:"3 · असली Review कमाओ",gm3:"खुश customer से review मांगो। Review कभी खरीदो या नकली मत बनाओ — असली review ही भरोसा और ranking बनाते हैं।",gm4t:"4 · हर Review का जवाब दो",gm4:"हर review का छोटा, विनम्र जवाब दिखाता है कि दुकान चालू है। NEXUS AI जवाब का draft बना सकता है; मंज़ूरी तुम्हारी।",gmNote:"सच्ची बात: listing free है, पर customer की guarantee नहीं। ये उन local दुकानों/services के लिए सबसे अच्छा है जिन्हें लोग पास में खोजते हैं।",gmBtn:"Google पर दिखो — Free",gmBtnSub:"तुम्हारी दुकान के लिए free listing guide · शुरुआत में ad खर्च नहीं",exploreTitle:"Empire System Explore करो",exploreSub:"सारे sections · 12 free tools · 6 businesses · plans — tap करके देखो",
+  heroTag:"Free Plan पहले · 12 Tools · Website Maker",gmEyebrow:"Free Local Search",gmH2:"Google पर दिखो।<br><span class=\"g\">बिना Ad खर्च के।</span>",gmLead:"लोग दुकान जाने से पहले Google और Maps पर खोजते हैं। Free Google Business Profile तुम्हारा नाम, समय, photo और review उनके सामने रखता है — शुरुआत के लिए ad budget नहीं चाहिए।",gm1t:"1 · Free Listing बनाओ",gm1:"सही दुकान नाम, category, पता और समय के साथ Google Business Profile बनाओ।",gm2t:"2 · हर Detail पूरी करो",gm2:"असली photo, services, price का अंदाज़ा और वही शब्द जो customer खोजता है — पूरा profile ज़्यादा दिखता है।",gm3t:"3 · असली Review कमाओ",gm3:"खुश customer से review मांगो। Review कभी खरीदो या नकली मत बनाओ — असली review ही भरोसा और ranking बनाते हैं।",gm4t:"4 · हर Review का जवाब दो",gm4:"हर review का छोटा, विनम्र जवाब दिखाता है कि दुकान चालू है। NEXUS AI जवाब का draft बना सकता है; मंज़ूरी तुम्हारी।",gmNote:"सच्ची बात: listing free है, पर customer की guarantee नहीं। ये उन local दुकानों/services के लिए सबसे अच्छा है जिन्हें लोग पास में खोजते हैं।",gmBtn:"Google पर दिखो — Free",gmBtnSub:"हम करके देंगे · 2 minute में free listing pack",gmS1t:"Step 1 · अपनी detail भरो",gmS1:"दुकान नाम, category, शहर, phone, समय और services — 2 minute, यहीं।",gmS2t:"Step 2 · हम listing pack बनाएंगे",gmS2:"Description, categories, keywords, posts, review message और checklist — copy-paste के लिए ready।",gmS3t:"Step 3 · तुम सिर्फ़ verify करो",gmS3:"Pack को अपने free Google profile में paste करो और Google की verification पूरी करो।",gmFName:"दुकान / business नाम",gmFCat:"Category",gmFCity:"शहर / area",gmFPhone:"Phone / WhatsApp",gmFTime:"समय",gmFServ:"Services (comma से लिखो)",gmMake:"मेरा Free Listing Pack बनाओ →",gmDown:"Pack Download करो (.txt)",gmFreeT:"Free · खुद करो",gmFree:"Pack यहाँ free बनाओ और खुद paste करो — manual, basic speed।",gmPaidT:"₹49 Full Speed · हम करके देंगे",gmPaid:"पूरा listing pack हम ready करके देंगे — तुम सिर्फ़ verify करो। नीचे plans देखो।",gmPlans:"₹49 Plan देखो →",gmDmT:"DM पर done-for-you",gmDm:"@nexus.a.anime पर comment या DM में “GOOGLE” लिखो, हम तुम्हारी listing का काम शुरू करेंगे।",gmDmBtn:"DM “GOOGLE” →",gmHonest:"सच्ची सीमा: Google verification (video / postcard / phone) सिर्फ़ owner ही कर सकता है — ये कोई और तुम्हारे लिए नहीं कर सकता। हम review कभी खरीदते या नकली नहीं बनाते। Listing free है; customer और ranking की guarantee नहीं।",exploreTitle:"Empire System Explore करो",exploreSub:"सारे sections · 12 free tools · 6 businesses · plans — tap करके देखो",
   heroH1:'<span class="line l1"><span>Free Plan <span class="g">पहले।</span></span></span><span class="line l2"><span>12 Tools + Roadmap।</span></span><span class="line l3"><span>Full Speed? <span class="gold">₹49।</span></span></span>',
   heroSub:"<b>Free plan पहले:</b> <b>12 free tools</b>, free <b>website maker</b>, <b>6-business roadmap</b> — काम तुम करोगे, basic speed। सब <b>full speed</b> में चाहिए? <b>₹49</b> — AI काम करेगा, तुम बस upload/post करोगे, higher resolution मिलेगा।",
   heroCta1:"Free में बनाओ →",heroCta2:"Plans देखो", heroNote:"// free plan पहले — manual, basic speed · full speed ₹49 — AI काम करेगा, higher resolution · आय की गारंटी नहीं",
@@ -2861,7 +2901,7 @@ T.hg={
  heroAlt:"Ek young builder raat ko chhat par khada phone se apne chamakte hue sheher-empire ko dekh raha hai",
  s:{
   navTruth:"Sach",navSystem:"System",navRoadmap:"90 Din",exploreNav:"Explore",navDemo:"Demo",navTools:"Free Tools",navPlans:"Plans",navFaq:"Sawaal",navLogin:"Login",navCta:"Free Shuru Karo",
-  heroTag:"Free Plan Pehle · 12 Tools · Website Maker",gmEyebrow:"Free Local Search",gmH2:"Google par dikho.<br><span class=\"g\">Bina ad kharch ke.</span>",gmLead:"Log dukaan jaane se pehle Google aur Maps par search karte hain. Free Google Business Profile tumhara naam, timing, photo aur review unke saamne rakhta hai — shuruaat ke liye ad budget nahi chahiye.",gm1t:"1 · Free listing banao",gm1:"Sahi dukaan naam, category, address aur timing ke saath Google Business Profile banao.",gm2t:"2 · Har detail poori karo",gm2:"Asli photo, services, price ka andaaza aur wahi shabd jo customer search karta hai — poora profile zyada dikhta hai.",gm3t:"3 · Asli review kamao",gm3:"Khush customer se review maango. Review kabhi khareedo ya nakli mat banao — asli review hi bharosa aur ranking banate hain.",gm4t:"4 · Har review ka jawab do",gm4:"Har review ka chhota, polite jawab dikhata hai dukaan chalu hai. NEXUS AI jawab draft kar sakta hai; approve tum karoge.",gmNote:"Sach ye hai: listing free hai, par customer ki guarantee nahi. Ye un local dukaanon/services ke liye best hai jinhe log paas me search karte hain.",gmBtn:"Google par dikho — Free",gmBtnSub:"Tumhari dukaan ke liye free listing guide · shuruaat me ad kharch nahi",exploreTitle:"Empire System Explore karo",exploreSub:"Saare sections · 12 free tools · 6 businesses · plans — tap karke dekho",
+  heroTag:"Free Plan Pehle · 12 Tools · Website Maker",gmEyebrow:"Free Local Search",gmH2:"Google par dikho.<br><span class=\"g\">Bina ad kharch ke.</span>",gmLead:"Log dukaan jaane se pehle Google aur Maps par search karte hain. Free Google Business Profile tumhara naam, timing, photo aur review unke saamne rakhta hai — shuruaat ke liye ad budget nahi chahiye.",gm1t:"1 · Free listing banao",gm1:"Sahi dukaan naam, category, address aur timing ke saath Google Business Profile banao.",gm2t:"2 · Har detail poori karo",gm2:"Asli photo, services, price ka andaaza aur wahi shabd jo customer search karta hai — poora profile zyada dikhta hai.",gm3t:"3 · Asli review kamao",gm3:"Khush customer se review maango. Review kabhi khareedo ya nakli mat banao — asli review hi bharosa aur ranking banate hain.",gm4t:"4 · Har review ka jawab do",gm4:"Har review ka chhota, polite jawab dikhata hai dukaan chalu hai. NEXUS AI jawab draft kar sakta hai; approve tum karoge.",gmNote:"Sach ye hai: listing free hai, par customer ki guarantee nahi. Ye un local dukaanon/services ke liye best hai jinhe log paas me search karte hain.",gmBtn:"Google par dikho — Free",gmBtnSub:"Hum karke denge · 2 minute me free listing pack",gmS1t:"Step 1 · Apni detail bharo",gmS1:"Dukaan naam, category, city, phone, timing aur services — 2 minute, yahin.",gmS2t:"Step 2 · Hum listing pack banayenge",gmS2:"Description, categories, keywords, posts, review message aur checklist — copy-paste ke liye ready.",gmS3t:"Step 3 · Tum sirf verify karo",gmS3:"Pack apne free Google profile me paste karo aur Google ki verification poori karo.",gmFName:"Dukaan / business naam",gmFCat:"Category",gmFCity:"City / area",gmFPhone:"Phone / WhatsApp",gmFTime:"Timing",gmFServ:"Services (comma se likho)",gmMake:"Mera Free Listing Pack Banao →",gmDown:"Pack Download Karo (.txt)",gmFreeT:"Free · Khud karo",gmFree:"Pack yahan free banao aur khud paste karo — manual, basic speed.",gmPaidT:"₹49 Full Speed · Hum karke denge",gmPaid:"Poora listing pack hum ready karke denge — tum sirf verify karo. Neeche plans dekho.",gmPlans:"₹49 Plan Dekho →",gmDmT:"DM par done-for-you",gmDm:"@nexus.a.anime par comment ya DM me “GOOGLE” likho, hum tumhari listing ka kaam shuru karenge.",gmDmBtn:"DM “GOOGLE” →",gmHonest:"Sach wali limit: Google verification (video / postcard / phone) sirf owner hi kar sakta hai — ye koi aur tumhare liye nahi kar sakta. Hum review kabhi khareedte ya nakli nahi banate. Listing free hai; customer aur ranking ki guarantee nahi.",exploreTitle:"Empire System Explore karo",exploreSub:"Saare sections · 12 free tools · 6 businesses · plans — tap karke dekho",
   heroH1:'<span class="line l1"><span>Free Plan <span class="g">Pehle.</span></span></span><span class="line l2"><span>12 Tools + Roadmap.</span></span><span class="line l3"><span>Full Speed? <span class="gold">₹49.</span></span></span>',
   heroSub:"<b>Free plan pehle:</b> <b>12 free tools</b>, free <b>website maker</b>, <b>6-business roadmap</b> — kaam tum karoge, basic speed. Sab <b>full speed</b> me chahiye? <b>₹49</b> — AI kaam karega, tum bas upload/post karoge, higher resolution milega.",
   heroCta1:"Free Me Banao →",heroCta2:"Plans Dekho", heroNote:"// free plan pehle — manual, basic speed · full speed ₹49 — AI kaam karega, higher resolution · income ki guarantee nahi",
@@ -5751,6 +5791,86 @@ $("#termsAgree").addEventListener("click",function(){
 })();
 </script>
 <!-- VISITOR COUNTER (GoatCounter) — anonymous visit count only: no cookies, no fingerprinting. -->
+
+<script>
+/* GOOGLE SYSTEM generator */
+(function(){
+var CATS={
+kirana:{p:"Grocery store",s:["Supermarket","General store","Convenience store"],kw:["kirana store near me","grocery shop","daily needs store","atta dal shop"],serv:["Daily groceries","Atta, dal, rice","Home delivery"]},
+salon:{p:"Beauty salon",s:["Hair salon","Barber shop","Makeup artist"],kw:["salon near me","haircut shop","beauty parlour","bridal makeup"],serv:["Haircut","Facial","Bridal makeup"]},
+coaching:{p:"Coaching center",s:["Tutoring service","Educational institution","Study center"],kw:["coaching classes near me","tuition classes","maths coaching","exam preparation"],serv:["School subjects","Competitive exams","Demo class"]},
+clinic:{p:"Medical clinic",s:["Doctor","Health consultant","Diagnostic center"],kw:["clinic near me","doctor near me","general physician","health checkup"],serv:["General checkup","Fever and cold treatment","Health advice"]},
+restaurant:{p:"Restaurant",s:["Dhaba","Fast food restaurant","Cafe"],kw:["restaurant near me","best dhaba","family restaurant","food delivery"],serv:["North Indian food","Thali","Takeaway"]},
+repair:{p:"Repair service",s:["Mobile phone repair shop","Electronics repair shop","Appliance repair service"],kw:["mobile repair near me","phone screen repair","service center","repair shop"],serv:["Screen repair","Battery replacement","Same-day service"]},
+clothing:{p:"Clothing store",s:["Fashion accessories store","Women's clothing store","Men's clothing store"],kw:["clothing shop near me","fashion store","kurti shop","jeans shop"],serv:["Daily wear","Festive collection","New arrivals"]},
+other:{p:"Local business",s:["Service establishment","Store"],kw:["near me","best shop","local service"],serv:["Customer service","Quality work"]}
+};
+var LBL={
+en:{desc:"Business description (paste in Google profile)",cat:"Categories",serv:"Services list",kw:"Search keywords (use in posts & description)",posts:"4 Google post ideas (ready text)",wa:"Review-request WhatsApp message",rep:"5 review-reply templates",photo:"Photo checklist",ver:"Verification checklist",copy:"Copy",copied:"Copied ✓",primary:"Primary",secondary:"Secondary"},
+hi:{desc:"Business description (Google profile में paste करो)",cat:"Categories",serv:"Services list",kw:"Search keywords (posts और description में use करो)",posts:"4 Google post ideas (ready text)",wa:"Review मांगने का WhatsApp message",rep:"5 review-reply templates",photo:"Photo checklist",ver:"Verification checklist",copy:"Copy",copied:"Copied ✓",primary:"Primary",secondary:"Secondary"},
+hg:{desc:"Business description (Google profile me paste karo)",cat:"Categories",serv:"Services list",kw:"Search keywords (posts aur description me use karo)",posts:"4 Google post ideas (ready text)",wa:"Review maangne ka WhatsApp message",rep:"5 review-reply templates",photo:"Photo checklist",ver:"Verification checklist",copy:"Copy",copied:"Copied ✓",primary:"Primary",secondary:"Secondary"}};
+function esc(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function build(){
+ var name=document.getElementById("gsName").value.trim(),city=document.getElementById("gsCity").value.trim(),
+ phone=document.getElementById("gsPhone").value.trim(),time=document.getElementById("gsTime").value.trim()||"9 AM – 9 PM",
+ catKey=document.getElementById("gsCat").value,c=CATS[catKey]||CATS.other,
+ servIn=document.getElementById("gsServ").value.split(",").map(function(x){return x.trim()}).filter(Boolean),
+ serv=servIn.length?servIn:c.serv,lg=(typeof lang!=="undefined"&&LBL[lang])?lang:"en",t=LBL[lg];
+ var desc,posts,wa,rep,photo,ver;
+ if(lg==="hi"){
+  desc=name+" — "+city+" में आपका भरोसेमंद "+c.p.toLowerCase()+"। हम देते हैं: "+serv.join(", ")+"। सही दाम, साफ़ काम और समय पर service हमारी पहचान है। समय: "+time+"।"+(phone?" Call/WhatsApp: "+phone+"।":"")+" आज ही आइए या message कीजिए — "+name+", "+city+"।";
+  posts=["1) नया stock / नई service आ गई है "+name+" पर! "+serv[0]+" के लिए आज ही आइए। "+city+"।","2) इस हफ़्ते का offer — detail के लिए दुकान पर आइए या WhatsApp कीजिए। "+name+", "+city+"।","3) हमारे खुश customer का धन्यवाद! आपका भरोसा ही हमारी ताक़त है। — "+name,"4) समय याद रखें: "+time+"। "+serv.join(", ")+" — सब एक ही जगह, "+name+", "+city+"।"];
+  wa="नमस्ते! "+name+" से बात कर रहे हैं। आपकी service कैसी लगी? अगर अच्छी लगी तो Google पर एक छोटा review दे दीजिए — इससे हमारी छोटी दुकान को बहुत मदद मिलेगी। धन्यवाद! 🙏";
+  rep=["5★: बहुत-बहुत धन्यवाद! आपका भरोसा ही हमारी कमाई है। फिर ज़रूर आइए। — "+name,"4★: धन्यवाद! एक star और कमाने के लिए हम और मेहनत करेंगे। बताइए क्या बेहतर करें।","3★: धन्यवाद, आपकी बात नोट कर ली। अगली बार अनुभव और अच्छा होगा, वादा।","1★: माफ़ कीजिए, अनुभव अच्छा नहीं रहा। कृपया हमें call/WhatsApp पर बताइए, हम ठीक करेंगे।","बिना text: Review के लिए धन्यवाद! फिर आइए। — "+name];
+  photo="☐ दुकान का board (दिन की रोशनी)\n☐ अंदर की साफ़ photo\n☐ सामान / काम की photo\n☐ Owner/team की photo\n☐ Price list / menu (अगर है)\nहर हफ़्ते 1 नई photo डालें।";
+  ver="☐ Google Business Profile बनाओ (सही नाम, category, पता)\n☐ Verification पूरा करो — video / postcard / phone (सिर्फ़ owner)\n☐ Description, services, timing paste करो\n☐ Photos upload करो\n☐ पहला Google post डालो\n☐ 5 खुश customers से असली review मांगो";
+ }else if(lg==="hg"){
+  desc=name+" — "+city+" me aapka bharosemand "+c.p.toLowerCase()+". Hum dete hain: "+serv.join(", ")+". Sahi daam, saaf kaam aur time par service hamari pehchan hai. Timing: "+time+"."+(phone?" Call/WhatsApp: "+phone+".":"")+" Aaj hi aaiye ya message kijiye — "+name+", "+city+".";
+  posts=["1) Naya stock / nayi service aa gayi hai "+name+" par! "+serv[0]+" ke liye aaj hi aaiye. "+city+".","2) Is hafte ka offer — detail ke liye dukaan par aaiye ya WhatsApp kijiye. "+name+", "+city+".","3) Hamare khush customer ka dhanyavaad! Aapka bharosa hi hamari taakat hai. — "+name,"4) Timing yaad rakhein: "+time+". "+serv.join(", ")+" — sab ek hi jagah, "+name+", "+city+"."];
+  wa="Namaste! "+name+" se baat kar rahe hain. Aapki service kaisi lagi? Agar achhi lagi to Google par ek chhota review de dijiye — isse hamari chhoti dukaan ko bahut madad milegi. Dhanyavaad! 🙏";
+  rep=["5★: Bahut-bahut dhanyavaad! Aapka bharosa hi hamari kamaai hai. Phir zaroor aaiye. — "+name,"4★: Dhanyavaad! Ek star aur kamaane ke liye hum aur mehnat karenge. Bataiye kya behtar karein.","3★: Dhanyavaad, aapki baat note kar li. Agli baar experience aur achha hoga, vaada.","1★: Maaf kijiye, experience achha nahi raha. Kripya humein call/WhatsApp par bataiye, hum theek karenge.","Bina text: Review ke liye dhanyavaad! Phir aaiye. — "+name];
+  photo="☐ Dukaan ka board (din ki roshni)\n☐ Andar ki saaf photo\n☐ Samaan / kaam ki photo\n☐ Owner/team ki photo\n☐ Price list / menu (agar hai)\nHar hafte 1 nayi photo daalein.";
+  ver="☐ Google Business Profile banao (sahi naam, category, address)\n☐ Verification poora karo — video / postcard / phone (sirf owner)\n☐ Description, services, timing paste karo\n☐ Photos upload karo\n☐ Pehla Google post daalo\n☐ 5 khush customers se asli review maango";
+ }else{
+  desc=name+" — your trusted "+c.p.toLowerCase()+" in "+city+". We offer: "+serv.join(", ")+". Fair prices, clean work and on-time service are our promise. Open: "+time+"."+(phone?" Call/WhatsApp: "+phone+".":"")+" Visit us today or message us — "+name+", "+city+".";
+  posts=["1) New stock / new service at "+name+"! Visit today for "+serv[0]+". "+city+".","2) This week's offer — visit the shop or WhatsApp us for details. "+name+", "+city+".","3) Thank you to our happy customers! Your trust is our strength. — "+name,"4) Remember our timing: "+time+". "+serv.join(", ")+" — all in one place, "+name+", "+city+"."];
+  wa="Hello! This is "+name+". How was your experience? If you liked it, please leave a short Google review — it helps our small shop a lot. Thank you! 🙏";
+  rep=["5★: Thank you so much! Your trust is our earning. Please visit again. — "+name,"4★: Thank you! We will work harder for that last star. Tell us what to improve.","3★: Thank you, noted. Next time will be better, promise.","1★: Sorry your experience was not good. Please call/WhatsApp us, we will fix it.","No text: Thanks for the review! Visit again. — "+name];
+  photo="☐ Shop board (daylight)\n☐ Clean inside photo\n☐ Products / work photo\n☐ Owner/team photo\n☐ Price list / menu (if any)\nAdd 1 new photo every week.";
+  ver="☐ Create Google Business Profile (exact name, category, address)\n☐ Complete verification — video / postcard / phone (owner only)\n☐ Paste description, services, timing\n☐ Upload photos\n☐ Publish first Google post\n☐ Ask 5 happy customers for real reviews";
+ }
+ var kw=c.kw.concat([name.toLowerCase()+" "+city.toLowerCase(),c.p.toLowerCase()+" in "+city.toLowerCase()]);
+ var blocks=[
+  [t.desc,desc.slice(0,750)],
+  [t.cat,t.primary+": "+c.p+"\n"+t.secondary+": "+c.s.join(", ")],
+  [t.serv,serv.map(function(x){return "• "+x}).join("\n")],
+  [t.kw,kw.join(", ")],
+  [t.posts,posts.join("\n\n")],
+  [t.wa,wa],
+  [t.rep,rep.join("\n\n")],
+  [t.photo,photo],
+  [t.ver,ver]
+ ];
+ var pack=document.getElementById("gsPack");pack.innerHTML="";pack.hidden=false;
+ blocks.forEach(function(b){
+  var d=document.createElement("div");d.className="gsys-block";
+  d.innerHTML="<h3>"+esc(b[0])+'<button type="button" class="gsys-copy">'+t.copy+"</button></h3><pre>"+esc(b[1])+"</pre>";
+  d.querySelector(".gsys-copy").addEventListener("click",function(ev){
+   var btn=ev.currentTarget;
+   function done(){btn.textContent=t.copied;setTimeout(function(){btn.textContent=t.copy},1600)}
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(b[1]).then(done).catch(function(){fallback()})}else fallback();
+   function fallback(){var ta=document.createElement("textarea");ta.value=b[1];document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove();done()}
+  });
+  pack.appendChild(d);
+ });
+ var full=name+" — Google Listing Pack ("+city+")\n"+"=".repeat(40)+"\n\n"+blocks.map(function(b){return b[0]+"\n"+b[1]}).join("\n\n")+"\n\nMade with NEXUS · Empire System";
+ var dl=document.getElementById("gsDownload");dl.hidden=false;
+ dl.onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([full],{type:"text/plain"}));a.download=name.replace(/[^\w]+/g,"-")+"-google-listing-pack.txt";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)};
+ pack.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("gsysForm").addEventListener("submit",function(e){e.preventDefault();build()});
+})();
+</script>
 <script data-goatcounter="https://nexusempire.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
