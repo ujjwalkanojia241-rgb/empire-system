@@ -1395,7 +1395,27 @@ header,section,footer{position:relative;z-index:1}
 body.hero-done h1 .line span,body.hero-done .hero-sub,body.hero-done .hero-ctas,body.hero-done .hero-note,body.hero-done .reverse-line,body.hero-done .chat-card{animation:none;opacity:1;transform:none;filter:none}
 @media(prefers-reduced-motion:reduce){#particles,#tintLayer{display:none}.plan,.tool,.fs-card{transition:none}}
 </style>
-</head>
+<style id="immersive-stage">
+.stage{position:relative;overflow:hidden;background:#05070d;padding:70px 0 56px;transition:background 1s ease}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 38%,var(--glow,rgba(255,45,150,.35)),transparent 70%);transition:opacity 1s}
+.stage .wrap{position:relative;text-align:center}
+.stage-eyebrow{letter-spacing:.35em;font-size:11px;color:#9fb0c9;text-transform:uppercase}
+.stage-cards{display:flex;justify-content:center;align-items:center;gap:14px;margin:34px auto 8px;perspective:900px;min-height:250px}
+.scard{width:118px;height:210px;border-radius:18px;background:linear-gradient(160deg,#141a28,#070a12);border:1px solid rgba(255,255,255,.14);color:#5f708c;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:14px;cursor:pointer;transform:rotateY(24deg) scale(.82);opacity:.45;transition:all .8s cubic-bezier(.22,1,.36,1);font:inherit}
+.scard b{font-size:26px;color:inherit}.scard span{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.scard.on{width:168px;height:250px;opacity:1;color:#fff;transform:rotateY(-8deg) translateY(-14px) scale(1);border-color:var(--acc,#ff2d96);box-shadow:0 30px 70px -18px var(--acc,#ff2d96);animation:floaty 3.6s ease-in-out infinite}
+.scard.on b{font-size:44px}
+@keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-14px}}
+.stage-big{font-size:clamp(34px,8vw,72px);font-weight:900;letter-spacing:.02em;color:#fff;text-transform:uppercase;line-height:1;margin:18px 0 6px}
+.stage-sub{color:#aebdd2;max-width:520px;margin:0 auto}
+.stage-line{height:3px;max-width:520px;margin:26px auto 0;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.stage-line i{display:block;height:100%;background:var(--acc,#ff2d96);transition:width .8s cubic-bezier(.22,1,.36,1)}
+.stage-ch{display:flex;justify-content:center;gap:26px;margin-top:22px}
+.stage-ch a{color:#71839f;font-weight:800;font-size:20px;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.stage-ch a.on{color:#fff;border-bottom:3px solid var(--acc,#ff2d96)}
+@media(max-width:640px){.scard{display:none}.scard.on,.scard.near{display:flex;width:86px;height:170px}.scard.on{width:150px;height:230px}}
+@media(prefers-reduced-motion:reduce){.scard.on{animation:none}.stage,.scard{transition:none}}
+</style></head>
 <body>
 <div id="preloader" aria-hidden="true"><div class="curtain top"></div><div class="curtain bot"></div><div class="pre-core"><div class="pre-orb">N</div><div class="pre-name">NEXUS <span>AI</span></div><div class="pre-line"><i></i></div></div></div>
 <noscript><style>#preloader{display:none}</style></noscript>
@@ -1498,6 +1518,37 @@ body.hero-done h1 .line span,body.hero-done .hero-sub,body.hero-done .hero-ctas,
 </header>
 
 <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+<section class="stage" id="stage" aria-label="Empire stage">
+<div class="wrap">
+<p class="stage-eyebrow">Street Se Hotel Tak · Scroll To Enter</p>
+<div class="stage-cards" id="stageCards"></div>
+<div class="stage-big" id="stageBig">START ₹0</div>
+<p class="stage-sub" id="stageSub"></p>
+<div class="stage-line"><i id="stageBar"></i></div>
+<nav class="stage-ch" aria-label="Chapters">
+<a href="#stage" data-ch="0" class="on">01</a><a href="#services" data-ch="1">02</a><a href="#models" data-ch="2">03</a><a href="#plans" data-ch="3">04</a>
+</nav>
+</div></section>
+<script>
+(function(){var items=[
+{t:"₹0",n:"START FREE",s:"12 tools + roadmap. Pehle free, paisa baad me.",c:"#2bff88",g:"rgba(43,255,136,.32)"},
+{t:"₹49",n:"FULL SPEED",s:"AI kaam karega, higher resolution, tez result.",c:"#ffc94d",g:"rgba(255,201,77,.32)"},
+{t:"₹99",n:"POSTER",s:"Dukaan ka festival / offer poster, 24 ghante me.",c:"#ff2d96",g:"rgba(255,45,150,.38)"},
+{t:"1000",n:"BUSINESS MODELS",s:"Street shop se hotel tak — apna kaam chuno.",c:"#38bdf8",g:"rgba(56,189,248,.34)"},
+{t:"SKILL",n:"CODING + EDITING",s:"Skill seekho, phir wahi skill paisa banegi.",c:"#a78bfa",g:"rgba(167,139,250,.36)"}];
+var box=document.getElementById('stageCards'),stage=document.getElementById('stage'),cur=0,timer;
+items.forEach(function(it,i){var b=document.createElement('button');b.type='button';b.className='scard';b.innerHTML='<b>'+it.t+'</b><span>'+it.n+'</span>';b.setAttribute('aria-label',it.n);b.onclick=function(){go(i);restart()};box.appendChild(b)});
+function go(i){cur=i;var it=items[i];stage.style.setProperty('--acc',it.c);stage.style.setProperty('--glow',it.g);
+document.getElementById('stageBig').textContent=it.n;document.getElementById('stageSub').textContent=it.s;
+document.getElementById('stageBar').style.width=((i+1)/items.length*100)+'%';
+[].forEach.call(box.children,function(el,j){el.classList.toggle('on',j===i);el.classList.toggle('near',Math.abs(j-i)===1)});
+[].forEach.call(document.querySelectorAll('.stage-ch a'),function(el,j){el.classList.toggle('on',j===Math.min(i,3))})}
+function restart(){clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(function(){go((cur+1)%items.length)},3400)}
+go(2);restart();
+var sx=0;stage.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){go((cur+(dx<0?1:items.length-1))%items.length);restart()}},{passive:true});
+})();
+</script>
 <!-- BEFORE / AFTER + REAL COUNTERS -->
 <section id="beforeafter">
   <div class="wrap">
