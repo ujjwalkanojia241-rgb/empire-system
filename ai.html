@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b0f14;color:#e8eef4}
+header{padding:16px 20px;border-bottom:1px solid #22303d;display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:22px;letter-spacing:2px}h1 span{color:#34d399}
+main{max-width:860px;margin:0 auto;padding:16px}
+#chat{display:flex;flex-direction:column;gap:10px;min-height:45vh}
+.msg{padding:12px 14px;border-radius:14px;max-width:85%;white-space:pre-wrap;line-height:1.5}
+.me{align-self:flex-end;background:#14532d}.ai{align-self:flex-start;background:#16222d;border:1px solid #22303d}
+form{display:flex;gap:8px;margin-top:14px}
+input{flex:1;padding:14px;border-radius:12px;border:1px solid #2b3d4d;background:#101922;color:#e8eef4;font-size:16px}
+button{padding:14px 20px;border:0;border-radius:12px;background:#34d399;color:#06281b;font-weight:700;font-size:16px}
+#status{margin-top:22px;background:#101922;border:1px solid #22303d;border-radius:14px;padding:14px}
+#status h2{margin:0 0 8px;font-size:16px}#status li{margin:4px 0;color:#b9c9d6}
+small{color:#8aa0b2}
+</style></head><body>
+<header><h1>NEXUS <span>AI</span></h1><small>apna agent, apna server</small></header>
+<main>
+<div id="chat"><div class="msg ai">Namaste. Main NEXUS AI hu — kaam bolo, jawab dunga. Ek rasta busy ho to dusra apne aap chalega.</div></div>
+<form id="f"><input id="m" placeholder="Yahan likho..." autocomplete="off"><button>Bhejo</button></form>
+<section id="status"><h2>Kaam ki haalat</h2><ul id="tasks"><li>Load ho raha hai...</li></ul>
+<small id="results"></small></section>
+</main>
+<script>
+const BACKEND='https://nexusempire.pythonanywhere.com';
+const chat=document.getElementById('chat');
+function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);d.scrollIntoView();}
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();
+ const m=document.getElementById('m'),v=m.value.trim();if(!v)return;
+ add(v,'me');m.value='';add('Soch raha hu...','ai');
+ const wait=chat.lastChild;
+ try{const r=await fetch(BACKEND+'/api/ai/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({message:v})});const d=await r.json();wait.textContent=d.reply||'Jawab nahi aaya.';}
+ catch(_){wait.textContent='Server se jud nahi paya. Server chal raha hai ya nahi check karo.';}};
+async function status(){try{const d=await (await fetch(BACKEND+'/api/ai/health')).json();
+ document.getElementById('tasks').innerHTML=d.ok?'<li>NEXUS AI live hai — sawaal poochho</li>':'<li>Abhi band hai</li>';
+ document.getElementById('results').textContent='';
+}catch(_){document.getElementById('tasks').innerHTML='<li>Status load nahi hua</li>';}}
+status();
+</script></body></html>
